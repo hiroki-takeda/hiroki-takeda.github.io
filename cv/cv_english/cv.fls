@@ -200,6 +200,7 @@ OUTPUT cv.dvi
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmr12.tfm
 INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
+INPUT /usr/local/texlive/2024/texmf-dist/fonts/tfm/arkandis/gillius/GilliusADF-Bold-lf-ot1.tfm
 INPUT cv.aux
 INPUT ./cv.out
 INPUT ./cv.out

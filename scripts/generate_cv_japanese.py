@@ -35,6 +35,15 @@ month_map = {
 
 # ---------- ソート ----------
 def get_sort_key(entry):
+    # 書籍・分担執筆：出版日を優先
+    date = entry.get("date", "").strip()
+    if date:
+        for fmt in ("%Y-%m-%d", "%Y-%m", "%Y"):
+            try:
+                return datetime.strptime(date, fmt)
+            except ValueError:
+                pass
+
     eprint = entry.get("eprint", "")
     if len(eprint) >= 4 and eprint[:4].isdigit():
         year = "20" + eprint[:2]
@@ -86,7 +95,7 @@ def format_authors_latex(raw):
     authors = [a.strip() for a in raw.replace("\n", " ").split(" and ")]
     result = []
     for a in authors:
-        if "Takeda, Hiroki" in a:
+        if a in ("Takeda, Hiroki", "Hiroki Takeda"):
             result.append(r"\uline{Hiroki Takeda}")
         else:
             if "," in a:
@@ -102,10 +111,10 @@ def load_bib(path):
         parser.customization = convert_to_unicode
         return bibtexparser.load(f, parser=parser)
 
-def generate_section(title, entries, formatter):
+def generate_section(title, entries, formatter, heading="subsection"):
     if not entries:
         return ""
-    tex = f"\\subsection*{{{title}}}\n\\begin{{enumerate}}\n"
+    tex = f"\\{heading}*{{{title}}}\n\\begin{{enumerate}}\n"
     for entry in entries:
         tex += formatter(entry) + "\n"
     tex += "\\end{enumerate}\n"
@@ -130,6 +139,19 @@ def format_publication(entry):
 
     if entry_type == "book":
         return f"\\item {author}, “{title}”, {publisher}, {date}, {pages}頁."
+
+    if entry_type == "incollection":
+        booktitle = sanitize_latex_text(entry.get("booktitle", ""))
+        editor = sanitize_latex_text(entry.get("editor", ""))
+        editor_text = f", {editor} 編" if editor else ""
+        pages_text = f", {pages}頁" if pages else ""
+        publication = ", ".join(part for part in (publisher, date or year) if part)
+        publication_text = f", {publication}" if publication else ""
+        return (
+            f"\\item {author}, 「{title}」, "
+            f"『{booktitle}』{editor_text}"
+            f"{publication_text}{pages_text}."
+        )
 
     if journal:
         parts = f"{journal}, {volume}, {pages} ({year})" if volume else f"{journal} ({year})"
@@ -180,7 +202,8 @@ for e in collab_db.entries:
     e["keywords"] = "collaboration"
 
 categorized = {
-    "book": books_db.entries,
+    "book": [e for e in books_db.entries if e.get("ENTRYTYPE") != "incollection"],
+    "book_contribution": [e for e in books_db.entries if e.get("ENTRYTYPE") == "incollection"],
     "short": papers_db.entries,
     "collaboration": collab_db.entries
 }
@@ -188,7 +211,14 @@ for k in categorized:
     categorized[k].sort(key=get_sort_key, reverse=True)
 
 latex_publications = ""
-latex_publications += generate_section("著書", categorized["book"], format_publication)
+if categorized["book"] or categorized["book_contribution"]:
+    latex_publications += "\\subsection*{著書}\n"
+    latex_publications += generate_section(
+        "単著・共著書", categorized["book"], format_publication, heading="subsubsection"
+    )
+    latex_publications += generate_section(
+        "分担執筆", categorized["book_contribution"], format_publication, heading="subsubsection"
+    )
 latex_publications += generate_section("論文", categorized["short"], format_publication)
 latex_publications += generate_section("コラボレーション論文", categorized["collaboration"], format_publication)
 
@@ -231,9 +261,10 @@ def count_entries(entries, keyword=None):
 
 # 論文
 count_books = len(categorized["book"])
+count_book_contributions = len(categorized["book_contribution"])
 count_short = len(categorized["short"])
 count_collab = len(categorized["collaboration"])
-total_pubs = count_books + count_short + count_collab
+total_pubs = count_books + count_book_contributions + count_short + count_collab
 
 # 発表
 pres_counts = {
@@ -258,7 +289,7 @@ total_outreach = sum(outreach_counts.values())
 # ---------- 指標セクションを生成 ----------
 latex_metrics = f"""
 \\noindent
-\\textbf{{出版物:}} 著書{count_books}, 主著論文{count_short}報, 共著論文{count_collab}報, 合計{total_pubs}報.\\\\
+\\textbf{{出版物:}} 著書{count_books}件, 分担執筆{count_book_contributions}件, 主著論文{count_short}報, 共著論文{count_collab}報, 合計{total_pubs}件.\\\\
 
 \\noindent
 \\textbf{{講演:}} 招待セミナー{pres_counts["invited"]}. 国際会議: 口頭発表{pres_counts["int_oral"]}, ポスター発表{pres_counts["int_poster"]}. 国内会議: 口頭発表{pres_counts["dom_oral"]}, ポスター発表{pres_counts["dom_poster"]}.\\\\

@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  10 DEC 2026 17:48
+This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  10 DEC 2026 17:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -556,26 +556,26 @@ LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
 (Font)              scaled to size 11.09619pt on input line 181.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
 (Font)              scaled to size 11.09619pt on input line 181.
- [4] [5] [6]
-Underfull \hbox (badness 4366) in paragraph at lines 227--228
+ [4] [5] [6] [7]
+Underfull \hbox (badness 4366) in paragraph at lines 231--232
 \OT1/cmr/m/n/10 5.0: Meth-ods for Iden-ti-fy-ing and Char-ac-ter-iz-ing Gravita
 tional-wave Tran-sients\JY2/hmc/m/n/10 ” \OT1/cmr/m/n/10 ,
  []
 
-[7] [8] [9]
-Underfull \hbox (badness 1454) in paragraph at lines 259--260
+[8] [9]
+Underfull \hbox (badness 1454) in paragraph at lines 263--264
 \OT1/cmr/m/n/10 Glitches in KA-GRA O3GK with Hi-er-ar-chi-cal Veto\JY2/hmc/m/n/
 10 ” \OT1/cmr/m/n/10 , PTEP, 2025, 083F01 (2025).
  []
 
 [10] [11]
-Underfull \hbox (badness 2941) in paragraph at lines 278--279
+Underfull \hbox (badness 2941) in paragraph at lines 282--283
 \JY2/hmc/m/n/10 “\OT1/cmr/m/n/10 Search for Grav-i-ta-tional Waves As-so-ci-a
 ted with Fast Ra-dio Bursts De-tected by
  []
 
 [12]
-Underfull \hbox (badness 1297) in paragraph at lines 290--291
+Underfull \hbox (badness 1297) in paragraph at lines 294--295
 []\OT1/cmr/m/n/10 LIGO Sci-en-tific, Virgo, KA-GRA Col-lab-o-ra-tion (in-clud-i
 ng |   []   |   []),  \JY2/hmc/m/n/10 “\OT1/cmr/m/n/10 All-sky,
  []
@@ -590,12 +590,12 @@ Package rerunfilecheck Info: File `cv.out' has not changed.
 (rerunfilecheck)             Checksum: 05B9FF7757FE6A446D8F294B02146D28;54.
  ) 
 Here is how much of TeX's memory you used:
- 11843 strings out of 474762
- 180538 string characters out of 5758587
+ 11845 strings out of 474762
+ 180559 string characters out of 5758587
  1934338 words of memory out of 5000000
- 34111 multiletter control sequences out of 15000+600000
- 598883 words of font info for 94 fonts, out of 8000000 for 9000
+ 34112 multiletter control sequences out of 15000+600000
+ 599188 words of font info for 95 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
- 72i,9n,79p,899b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,9n,79p,910b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on cv.dvi (19 pages, 105660 bytes).
+Output written on cv.dvi (19 pages, 106088 bytes).

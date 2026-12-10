@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  10 DEC 2026 17:48
+This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  10 DEC 2026 17:55
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -684,26 +684,34 @@ lable
 ine 185.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
 (Font)              scaled to size 14.4pt on input line 185.
+LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/bx/n' in size <12> not availa
+ble
+(Font)              Font shape `OT1/GilliusADF-LF/b/n' tried instead on input l
+ine 186.
+LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
+(Font)              scaled to size 12.0pt on input line 186.
+LaTeX Font Info:    Kanji font shape `JY2/hmc/m/it' undefined
+(Font)              No change on input line 193.
  [4] [5] [6] [7]
-Underfull \hbox (badness 3439) in paragraph at lines 231--232
+Underfull \hbox (badness 3439) in paragraph at lines 235--236
 \OT1/cmr/m/n/12 5.0: Meth-ods for Iden-ti-fy-ing and Char-ac-ter-iz-ing Gravita
 tional-wave Tran-sients\JY2/GilliusADF-LF/m/n/12 ” \OT1/cmr/m/n/12 ,
  []
 
 [8] [9]
-Underfull \hbox (badness 1377) in paragraph at lines 254--255
+Underfull \hbox (badness 1377) in paragraph at lines 258--259
 []\OT1/cmr/m/n/12 LIGO Sci-en-tific, VIRGO, Virgo,, KA-GRA Col-lab-o-ra-tion (i
 n-clud-ing |   []   |   []),
  []
 
 
-Underfull \hbox (badness 1112) in paragraph at lines 263--264
+Underfull \hbox (badness 1112) in paragraph at lines 267--268
 \OT1/cmr/m/n/12 Glitches in KA-GRA O3GK with Hi-er-ar-chi-cal Veto\JY2/GilliusA
 DF-LF/m/n/12 ” \OT1/cmr/m/n/12 , PTEP, 2025, 083F01 (2025).
  []
 
 [10] [11]
-Underfull \hbox (badness 2401) in paragraph at lines 282--283
+Underfull \hbox (badness 2401) in paragraph at lines 286--287
 \JY2/GilliusADF-LF/m/n/12 “\OT1/cmr/m/n/12 Search for Grav-i-ta-tional Waves 
 As-so-ci-ated with Fast Ra-dio Bursts De-tected by
  []
@@ -722,12 +730,12 @@ Package rerunfilecheck Info: File `cv.out' has not changed.
 (rerunfilecheck)             Checksum: 05B9FF7757FE6A446D8F294B02146D28;54.
  ) 
 Here is how much of TeX's memory you used:
- 12503 strings out of 474762
- 193339 string characters out of 5758587
+ 12505 strings out of 474762
+ 193388 string characters out of 5758587
  1934338 words of memory out of 5000000
- 34734 multiletter control sequences out of 15000+600000
- 604420 words of font info for 96 fonts, out of 8000000 for 9000
+ 34736 multiletter control sequences out of 15000+600000
+ 605306 words of font info for 97 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
- 72i,9n,79p,910b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,9n,79p,899b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on cv.dvi (20 pages, 106408 bytes).
+Output written on cv.dvi (20 pages, 107164 bytes).
