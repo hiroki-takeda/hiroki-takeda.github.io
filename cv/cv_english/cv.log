@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  10 DEC 2026 17:55
+This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  12 DEC 2026 02:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -681,37 +681,37 @@ LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/bx/n' in size <14.4> not avai
 lable
 (Font)              Font shape `OT1/GilliusADF-LF/b/n' tried instead on input l
-ine 185.
+ine 187.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
-(Font)              scaled to size 14.4pt on input line 185.
+(Font)              scaled to size 14.4pt on input line 187.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/bx/n' in size <12> not availa
 ble
 (Font)              Font shape `OT1/GilliusADF-LF/b/n' tried instead on input l
-ine 186.
+ine 188.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
-(Font)              scaled to size 12.0pt on input line 186.
+(Font)              scaled to size 12.0pt on input line 188.
 LaTeX Font Info:    Kanji font shape `JY2/hmc/m/it' undefined
-(Font)              No change on input line 193.
+(Font)              No change on input line 195.
  [4] [5] [6] [7]
-Underfull \hbox (badness 3439) in paragraph at lines 235--236
+Underfull \hbox (badness 3439) in paragraph at lines 240--241
 \OT1/cmr/m/n/12 5.0: Meth-ods for Iden-ti-fy-ing and Char-ac-ter-iz-ing Gravita
 tional-wave Tran-sients\JY2/GilliusADF-LF/m/n/12 ” \OT1/cmr/m/n/12 ,
  []
 
 [8] [9]
-Underfull \hbox (badness 1377) in paragraph at lines 258--259
+Underfull \hbox (badness 1377) in paragraph at lines 263--264
 []\OT1/cmr/m/n/12 LIGO Sci-en-tific, VIRGO, Virgo,, KA-GRA Col-lab-o-ra-tion (i
 n-clud-ing |   []   |   []),
  []
 
-
-Underfull \hbox (badness 1112) in paragraph at lines 267--268
+[10]
+Underfull \hbox (badness 1112) in paragraph at lines 272--273
 \OT1/cmr/m/n/12 Glitches in KA-GRA O3GK with Hi-er-ar-chi-cal Veto\JY2/GilliusA
 DF-LF/m/n/12 ” \OT1/cmr/m/n/12 , PTEP, 2025, 083F01 (2025).
  []
 
-[10] [11]
-Underfull \hbox (badness 2401) in paragraph at lines 286--287
+[11]
+Underfull \hbox (badness 2401) in paragraph at lines 291--292
 \JY2/GilliusADF-LF/m/n/12 “\OT1/cmr/m/n/12 Search for Grav-i-ta-tional Waves 
 As-so-ci-ated with Fast Ra-dio Bursts De-tected by
  []
@@ -738,4 +738,4 @@ Here is how much of TeX's memory you used:
  929 hyphenation exceptions out of 8191
  72i,9n,79p,899b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on cv.dvi (20 pages, 107164 bytes).
+Output written on cv.dvi (20 pages, 107536 bytes).

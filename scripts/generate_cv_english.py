@@ -200,6 +200,56 @@ def insert_between(text, begin_marker, end_marker, content):
         raise ValueError("マーカーが見つかりません")
     return text[: start + len(begin_marker)] + "\n" + content + "\n" + text[end:]
 
+# ---------- 論文・発表の分類 ----------
+def keyword_set(entry):
+    return {kw.strip().lower() for kw in entry.get("keywords", "").split(",") if kw.strip()}
+
+
+def is_takeda(name):
+    # BibTeXの姓, 名 / 名 姓の両形式に対応
+    name = re.sub(r"[{}]", "", name).strip().casefold()
+    name = re.sub(r"[.,]", " ", name)
+    name = " ".join(name.split())
+    return name in {"takeda hiroki", "hiroki takeda", "takeda h", "h takeda", "武田紘樹", "武田 紘樹"}
+
+
+def publication_category(entry):
+    # 共同筆頭著者などは明示的なkeywordsで上書き可能
+    tags = keyword_set(entry)
+    if {"first_author", "coauthor"} <= tags:
+        raise ValueError(f"Conflicting author categories: {entry.get('ID', '')}")
+    if "first_author" in tags:
+        return "first_author"
+    if "coauthor" in tags:
+        return "coauthor"
+    authors = re.split(r"\s+and\s+", entry.get("author", "").strip(), flags=re.IGNORECASE)
+    if is_takeda(authors[0]):
+        return "first_author"
+    if not any(is_takeda(a) for a in authors):
+        print(f"Warning: Takeda not identified in author field: {entry.get('ID', '')}; check coauthor classification.")
+    return "coauthor"
+
+
+def presentation_category(entry):
+    # invitedのみでは国際・国内会議の区別ができないため別枠で保持
+    tags = keyword_set(entry)
+    international = bool(tags & {"international", "int_invited", "int_oral", "int_poster"})
+    domestic = bool(tags & {"domestic", "dom_invited", "dom_oral", "dom_poster"})
+    if international and domestic:
+        raise ValueError(f"Conflicting presentation regions: {entry.get('ID', '')}")
+    invited = bool(tags & {"invited", "int_invited", "dom_invited"})
+    if invited:
+        if international:
+            return "int_invited"
+        if domestic:
+            return "dom_invited"
+        return "invited"
+    matches = tags & {"int_oral", "int_poster", "dom_oral", "dom_poster"}
+    if len(matches) > 1:
+        raise ValueError(f"Conflicting presentation types: {entry.get('ID', '')}")
+    return next(iter(matches), None)
+
+
 # ---------- 読み込み ----------
 books_db = load_bib(bib_books)
 papers_db = load_bib(bib_papers)
@@ -210,9 +260,12 @@ for e in collab_db.entries:
 categorized = {
     "book": [e for e in books_db.entries if e.get("ENTRYTYPE") != "incollection"],
     "book_contribution": [e for e in books_db.entries if e.get("ENTRYTYPE") == "incollection"],
-    "short": papers_db.entries,
+    "first_author": [],
+    "coauthor": [],
     "collaboration": collab_db.entries,
 }
+for e in papers_db.entries:
+    categorized[publication_category(e)].append(e)
 for k in categorized:
     categorized[k].sort(key=get_sort_key, reverse=True)
 
@@ -225,21 +278,32 @@ if categorized["book"] or categorized["book_contribution"]:
     latex_publications += generate_section(
         "Book Contributions", categorized["book_contribution"], format_publication, heading="subsubsection"
     )
-latex_publications += generate_section("Journal Articles", categorized["short"], format_publication)
+latex_publications += generate_section("First-author Papers", categorized["first_author"], format_publication)
+latex_publications += generate_section("Co-authored Papers", categorized["coauthor"], format_publication)
 latex_publications += generate_section("Collaboration Papers", categorized["collaboration"], format_publication)
 
 # ---------- 発表 ----------
 pres_db = load_bib(bib_presentations)
 presentation_categories = {
-    "invited": "Invited Talks",
-    "int_oral": "International Conferences (Oral)",
+    "int_invited": "International Conferences (Invited)",
+    "int_oral": "International Conferences (Contributed Oral)",
     "int_poster": "International Conferences (Poster)",
-    "dom_oral": "Domestic Conferences (Oral)",
+    "dom_invited": "Domestic Conferences (Invited)",
+    "dom_oral": "Domestic Conferences (Contributed Oral)",
     "dom_poster": "Domestic Conferences (Poster)",
+    "invited": "Other Invited Talks (Seminars or Unspecified)",
 }
+presentation_groups = {key: [] for key in presentation_categories}
+for e in pres_db.entries:
+    category = presentation_category(e)
+    if category is not None:
+        presentation_groups[category].append(e)
+    else:
+        print(f"Warning: presentation category unspecified: {e.get('ID', '')}")
+
 latex_presentations = ""
 for key, title in presentation_categories.items():
-    entries = [e for e in pres_db.entries if key in e.get("keywords", "")]
+    entries = presentation_groups[key]
     entries.sort(key=get_sort_key, reverse=True)
     latex_presentations += generate_section(title, entries, format_presentation)
 
@@ -268,18 +332,13 @@ def count_entries(entries, keyword=None):
 # 論文
 count_books = len(categorized["book"])
 count_book_contributions = len(categorized["book_contribution"])
-count_short = len(categorized["short"])
+count_first_author = len(categorized["first_author"])
+count_coauthor = len(categorized["coauthor"])
 count_collab = len(categorized["collaboration"])
-total_pubs = count_books + count_book_contributions + count_short + count_collab
+total_pubs = count_books + count_book_contributions + count_first_author + count_coauthor + count_collab
 
 # 発表
-pres_counts = {
-    "invited": count_entries(pres_db.entries, "invited"),
-    "int_oral": count_entries(pres_db.entries, "int_oral"),
-    "int_poster": count_entries(pres_db.entries, "int_poster"),
-    "dom_oral": count_entries(pres_db.entries, "dom_oral"),
-    "dom_poster": count_entries(pres_db.entries, "dom_poster"),
-}
+pres_counts = {key: len(entries) for key, entries in presentation_groups.items()}
 total_pres = sum(pres_counts.values())
 
 # アウトリーチ
@@ -293,13 +352,19 @@ outreach_counts = {
 total_outreach = sum(outreach_counts.values())
 
 # ---------- 指標セクションを生成 ----------
+other_invited_line = (
+    f"\\phantom{{\\textbf{{Presentations:}} }}Other invited talks (seminars or unspecified): {pres_counts['invited']}.\\\\\n"
+    if pres_counts["invited"] else ""
+)
+
 latex_metrics = f"""
 \\noindent
-\\textbf{{Publications:}} {count_books} authored book(s), {count_book_contributions} book contribution(s), {count_short} first-author paper(s), {count_collab} collaboration paper(s), total {total_pubs}.\\\\
+\\textbf{{Publications:}} {count_books} authored book(s), {count_book_contributions} book contribution(s), {count_first_author} first-author paper(s), {count_coauthor} co-authored paper(s), {count_collab} collaboration paper(s), total {total_pubs}.\\\\
 
 \\noindent
-\\textbf{{Presentations:}} Invited talks {pres_counts["invited"]}. International: oral {pres_counts["int_oral"]}, poster {pres_counts["int_poster"]}.\\\\
-\\hspace{{0.8cm}}Total: {total_pres}. \\\\
+\\textbf{{Presentations:}} International conferences: invited {pres_counts["int_invited"]}, contributed oral {pres_counts["int_oral"]}, poster {pres_counts["int_poster"]}.\\\\
+\\phantom{{\\textbf{{Presentations:}} }}Domestic conferences: invited {pres_counts["dom_invited"]}, contributed oral {pres_counts["dom_oral"]}, poster {pres_counts["dom_poster"]}.\\\\
+{other_invited_line}\\phantom{{\\textbf{{Presentations:}} }}Total: {total_pres}.\\\\
 
 \\noindent
 \\textbf{{Outreach:}} Lectures {outreach_counts["lecture"]}. Media appearances {outreach_counts["appearance"]}. Writing {outreach_counts["writing"]}. Interviews {outreach_counts["interview"]}. Others {outreach_counts["others"]}.\\\\
