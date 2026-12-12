@@ -5,17 +5,19 @@ import bibtexparser
 from bibtexparser.bparser import BibTexParser
 from bibtexparser.customization import convert_to_unicode
 from datetime import datetime
-import subprocess
+from cv_common import major_paper_keys, read_application, render_application, write_cv
 
 # ---------- 設定 ----------
-template_path = Path("templates/cv_template_jap.tex")
-output_path = Path("cv/cv_japanese/cv.tex")
+repo_root = Path(__file__).resolve().parents[1]
+application, application_output = read_application(repo_root)
+template_path = repo_root / "templates/cv_template_jap.tex"
+output_path = repo_root / "cv/cv_japanese/cv.tex"
 
-bib_books = Path("bib/books_jap.bib")
-bib_papers = Path("bib/papers.bib")
-bib_collab = Path("bib/collaboration.bib")
-bib_presentations = Path("bib/presentations.bib")
-bib_activities = Path("bib/activities_jap.bib")
+bib_books = repo_root / "bib/books_jap.bib"
+bib_papers = repo_root / "bib/papers.bib"
+bib_collab = repo_root / "bib/collaboration.bib"
+bib_presentations = repo_root / "bib/presentations.bib"
+bib_activities = repo_root / "bib/activities_jap.bib"
 
 # ---------- 月名 ----------
 month_map = {
@@ -313,20 +315,20 @@ author_titles = {
     "coauthor": "共著論文",
     "collaboration": "コラボレーション論文",
 }
-review_groups = {status: {role: [] for role in author_titles} for status in review_titles}
+paper_groups = {role: {status: [] for status in review_titles} for role in author_titles}
 # 会議集録等は掲載・集計対象外。誤分類に気づけるよう除外時に通知する。
 for source_entries, is_collaboration in ((papers_db.entries, False), (collab_db.entries, True)):
     for e in source_entries:
         status = review_category(e)
-        if status not in review_groups:
+        if status not in review_titles:
             print(f"Warning: excluded other publication: {e.get('ID', '')}; check review status if needed.")
             continue
         role = "collaboration" if is_collaboration else publication_category(e)
-        review_groups[status][role].append(e)
+        paper_groups[role][status].append(e)
 for entries in categorized.values():
     entries.sort(key=get_sort_key, reverse=True)
-for roles in review_groups.values():
-    for entries in roles.values():
+for statuses in paper_groups.values():
+    for entries in statuses.values():
         entries.sort(key=get_sort_key, reverse=True)
 
 latex_publications = ""
@@ -338,14 +340,24 @@ if categorized["book"] or categorized["book_contribution"]:
     latex_publications += generate_section(
         "分担執筆", categorized["book_contribution"], format_publication, heading="subsubsection"
     )
-for status, title in review_titles.items():
-    roles = review_groups[status]
-    if not any(roles.values()):
+marked_keys = major_paper_keys(application, paper_groups)
+
+
+def format_paper(entry):
+    item = format_publication(entry)
+    if entry["ID"] in marked_keys:
+        return item.replace(r"\item ", r"\cvmajoritem ", 1)
+    return item
+
+
+for role, title in author_titles.items():
+    statuses = paper_groups[role]
+    if not any(statuses.values()):
         continue
     latex_publications += f"\\subsection*{{{title}}}\n"
-    for role, role_title in author_titles.items():
+    for status, status_title in review_titles.items():
         latex_publications += generate_section(
-            role_title, roles[role], format_publication, heading="subsubsection"
+            status_title, statuses[status], format_paper, heading="subsubsection"
         )
 
 # ---------- 発表 ----------
@@ -398,12 +410,13 @@ def count_entries(entries, keyword=None):
 # 論文
 count_books = len(categorized["book"])
 count_book_contributions = len(categorized["book_contribution"])
-review_counts = {
-    status: {role: len(entries) for role, entries in roles.items()}
-    for status, roles in review_groups.items()
+paper_counts = {
+    role: {status: len(entries) for status, entries in statuses.items()}
+    for role, statuses in paper_groups.items()
 }
-review_totals = {status: sum(counts.values()) for status, counts in review_counts.items()}
-total_pubs = count_books + count_book_contributions + sum(review_totals.values())
+total_pubs = count_books + count_book_contributions + sum(
+    sum(counts.values()) for counts in paper_counts.values()
+)
 
 # 発表
 pres_counts = {key: len(entries) for key, entries in presentation_groups.items()}
@@ -425,23 +438,16 @@ other_invited_line = (
     if pres_counts["invited"] else ""
 )
 
-def format_review_metrics(status, label):
-    counts = review_counts[status]
-    return (
-        f"\\phantom{{\\textbf{{出版物:}} }}{label} {review_totals[status]}報"
-        f"（主著{counts['first_author']}, 共著{counts['coauthor']}, "
-        f"コラボレーション{counts['collaboration']}）.\\\\\n"
-    )
-
-
-review_metrics = "".join(format_review_metrics(status, label) for status, label in (
-    ("peer_reviewed", "査読論文"), ("preprint", "プレプリント")
-))
+paper_metrics = "".join(
+    f"\\phantom{{\\textbf{{出版物:}} }}{author_titles[role]} {sum(counts.values())}報"
+    f"（査読{counts['peer_reviewed']}, プレプリント{counts['preprint']}）.\\\\\n"
+    for role, counts in paper_counts.items()
+)
 
 latex_metrics = f"""
 \\noindent
 \\textbf{{出版物:}} 著書{count_books}件, 分担執筆{count_book_contributions}件.\\\\
-{review_metrics}\\phantom{{\\textbf{{出版物:}} }}合計{total_pubs}件（プレプリントを含む）.\\\\
+{paper_metrics}\\phantom{{\\textbf{{出版物:}} }}合計{total_pubs}件（プレプリントを含む）.\\\\
 
 \\noindent
 \\textbf{{講演:}} 国際会議: 招待 {pres_counts["int_invited"]}, 口頭一般 {pres_counts["int_oral"]}, ポスター発表 {pres_counts["int_poster"]}.\\\\
@@ -457,48 +463,20 @@ latex_metrics = f"""
 with open(template_path, encoding="utf-8") as tf:
     template = tf.read()
 
-filled = template
-filled = insert_between(filled, "%BEGIN_PUBLICATIONS%", "%END_PUBLICATIONS%", latex_publications)
-filled = insert_between(filled, "%BEGIN_PRESENTATIONS%", "%END_PRESENTATIONS%", latex_presentations)
-filled = insert_between(filled, "%BEGIN_ACTIVITIES%", "%END_ACTIVITIES%", latex_activities)
-filled = insert_between(filled, "%BEGIN_METRICS%", "%END_METRICS%", latex_metrics)
+sections = {
+    "PUBLICATIONS": latex_publications,
+    "PRESENTATIONS": latex_presentations,
+    "ACTIVITIES": latex_activities,
+    "METRICS": latex_metrics,
+}
+if application is None:
+    filled = template
+    for name, content in sections.items():
+        filled = insert_between(filled, f"%BEGIN_{name}%", f"%END_{name}%", content)
+    filled = filled.replace(r"\textquoteright{}", "'")
+    filled = filled.replace(r"\textquoteright", "'")
+else:
+    filled = render_application(application, template, sections)
+    output_path = application_output
 
-filled = filled.replace(r"\textquoteright{}", "'")
-filled = filled.replace(r"\textquoteright", "'")
-
-output_path.parent.mkdir(parents=True, exist_ok=True)
-with open(output_path, "w", encoding="utf-8") as f:
-    f.write(filled)
-
-print("✅ 完全なLaTeXファイルが生成されました:", output_path)
-
-def compile_latex(tex_path: Path):
-    try:
-        subprocess.run(
-            [
-                "latexmk",
-                "-gg",
-                "-pdfdvi",
-                "-e", "$latex = 'uplatex -interaction=nonstopmode'",
-                "-e", "$dvipdf = 'dvipdfmx %O -o %D %S'",
-                "-f",
-                str(tex_path.name)
-            ],
-            cwd=tex_path.parent,
-            check=True
-        )
-        pdf_path = tex_path.with_suffix(".pdf")
-        if pdf_path.exists():
-            print("✅ PDF生成完了:", pdf_path)
-        else:
-            print("❌ PDFが生成されませんでした。")
-    except subprocess.CalledProcessError:
-        print("❌ LaTeXコンパイル中にエラーが発生しました。PDFが生成されていても内容が不完全な可能性があります。")
-        pdf_path = tex_path.with_suffix(".pdf")
-        if pdf_path.exists():
-            print("⚠️ PDF生成済み:", pdf_path)
-        else:
-            print("❌ PDFも生成されていません。")
-
-# 実行
-compile_latex(output_path)
+write_cv(output_path, filled, application=application is not None)

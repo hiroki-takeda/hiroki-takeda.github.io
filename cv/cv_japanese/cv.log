@@ -1,8 +1,8 @@
-This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  12 DEC 2026 23:48
+This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  13 DEC 2026 00:16
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**cv.tex
+**./cv.tex
 (./cv.tex
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2023-11-01> patch level 1
@@ -480,94 +480,94 @@ LaTeX Font Info:    Font shape `JY2/hmc/bx/n' in size <10> not available
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
 (Font)              scaled to size 9.24683pt on input line 62.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 85.
+(Font)              <7> on input line 86.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 85.
+(Font)              <5> on input line 86.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 6.47278pt on input line 85.
+(Font)              scaled to size 6.47278pt on input line 86.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 4.62341pt on input line 85.
+(Font)              scaled to size 4.62341pt on input line 86.
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 7.39746pt on input line 87.
+(Font)              scaled to size 7.39746pt on input line 88.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 7.39746pt on input line 87.
-LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 87.
+(Font)              scaled to size 7.39746pt on input line 88.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
 (Font)              No change on input line 88.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
 (Font)              No change on input line 89.
+LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
+(Font)              No change on input line 90.
 
-Underfull \hbox (badness 10000) in paragraph at lines 84--91
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 93--103
+Underfull \hbox (badness 10000) in paragraph at lines 85--93
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 105--115
+Underfull \hbox (badness 10000) in paragraph at lines 96--107
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 110--121
 
  []
 
 [1
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 117--126
+Underfull \hbox (badness 10000) in paragraph at lines 124--134
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 128--138
+Underfull \hbox (badness 10000) in paragraph at lines 137--148
 
  []
 
 [2]
-Overfull \hbox (0.57901pt too wide) in alignment at lines 141--151
+Overfull \hbox (0.57901pt too wide) in alignment at lines 152--162
 [] []
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 140--152
+Underfull \hbox (badness 10000) in paragraph at lines 151--164
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 154--162
+Underfull \hbox (badness 10000) in paragraph at lines 167--176
 
  []
 
 [3]
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 185.
+(Font)              scaled to size 11.09619pt on input line 200.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 185.
+(Font)              scaled to size 11.09619pt on input line 200.
 LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 185.
+(Font)              scaled to size 11.09619pt on input line 200.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 185.
- [4] [5] [6] [7] [8]
-Underfull \hbox (badness 1454) in paragraph at lines 253--254
+(Font)              scaled to size 11.09619pt on input line 200.
+ [4] [5] [6] [7] [8] [9]
+Underfull \hbox (badness 1454) in paragraph at lines 280--281
 \OT1/cmr/m/n/10 Glitches in KA-GRA O3GK with Hi-er-ar-chi-cal Veto\JY2/hmc/m/n/
 10 ” \OT1/cmr/m/n/10 , PTEP, 2025, 083F01 (2025);
  []
 
-[9] [10]
-Underfull \hbox (badness 2941) in paragraph at lines 272--273
+[10]
+Underfull \hbox (badness 2941) in paragraph at lines 299--300
 \JY2/hmc/m/n/10 “\OT1/cmr/m/n/10 Search for Grav-i-ta-tional Waves As-so-ci-a
 ted with Fast Ra-dio Bursts De-tected by
  []
 
 [11]
-Underfull \hbox (badness 1297) in paragraph at lines 284--285
+Underfull \hbox (badness 1297) in paragraph at lines 311--312
 []\OT1/cmr/m/n/10 LIGO Sci-en-tific, Virgo, KA-GRA Col-lab-o-ra-tion (in-clud-i
 ng |   []   |   []),  \JY2/hmc/m/n/10 “\OT1/cmr/m/n/10 All-sky,
  []
 
 [12] [13] [14]
-Underfull \hbox (badness 4366) in paragraph at lines 330--331
+Underfull \hbox (badness 4366) in paragraph at lines 346--347
 \OT1/cmr/m/n/10 5.0: Meth-ods for Iden-ti-fy-ing and Char-ac-ter-iz-ing Gravita
 tional-wave Tran-sients\JY2/hmc/m/n/10 ” \OT1/cmr/m/n/10 ,
  []
@@ -583,11 +583,11 @@ Package rerunfilecheck Info: File `cv.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  11840 strings out of 474762
- 180474 string characters out of 5758587
+ 180476 string characters out of 5758587
  1934338 words of memory out of 5000000
  34107 multiletter control sequences out of 15000+600000
  598261 words of font info for 90 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
- 72i,9n,79p,911b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,9n,79p,902b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on cv.dvi (19 pages, 106592 bytes).
+Output written on cv.dvi (19 pages, 106856 bytes).
