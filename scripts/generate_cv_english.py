@@ -359,7 +359,8 @@ other_invited_line = (
 
 latex_metrics = f"""
 \\noindent
-\\textbf{{Publications:}} {count_books} authored book(s), {count_book_contributions} book contribution(s), {count_first_author} first-author paper(s), {count_coauthor} co-authored paper(s), {count_collab} collaboration paper(s), total {total_pubs}.\\\\
+\\textbf{{Publications:}} {count_books} authored book(s), {count_book_contributions} book contribution(s), {count_first_author} first-author paper(s), {count_coauthor} co-authored paper(s), {count_collab} collaboration paper(s).\\\\
+\\hspace{{1.5cm}}Total: {total_pubs}.\\\\
 
 \\noindent
 \\textbf{{Presentations:}} International conferences: invited {pres_counts["int_invited"]}, contributed oral {pres_counts["int_oral"]}, poster {pres_counts["int_poster"]}.\\\\

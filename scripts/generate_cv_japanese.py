@@ -353,7 +353,8 @@ other_invited_line = (
 
 latex_metrics = f"""
 \\noindent
-\\textbf{{出版物:}} 著書{count_books}件, 分担執筆{count_book_contributions}件, 主著論文{count_first_author}報, 共著論文{count_coauthor}報, コラボレーション論文{count_collab}報, 合計{total_pubs}件.\\\\
+\\textbf{{出版物:}} 著書{count_books}件, 分担執筆{count_book_contributions}件, 主著論文{count_first_author}報, 共著論文{count_coauthor}報, コラボレーション論文{count_collab}報.\\\\
+\\hspace{{1.5cm}}合計{total_pubs}件.\\\\
 
 \\noindent
 \\textbf{{講演:}} 国際会議: 招待 {pres_counts["int_invited"]}, 口頭一般 {pres_counts["int_oral"]}, ポスター発表 {pres_counts["int_poster"]}.\\\\
