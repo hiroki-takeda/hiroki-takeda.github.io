@@ -139,7 +139,7 @@ def format_publication(entry):
     author = format_authors_latex(entry.get("author", ""))
     entry_type = entry.get("ENTRYTYPE", "")
 
-    if entry.get("keywords", "").strip() == "collaboration":
+    if "collaboration" in keyword_set(entry):
         collab = sanitize_latex_text(entry.get("collaboration", "Collaboration"))
         author = f"{collab} Collaboration (including \\uline{{Hiroki Takeda}})"
 
@@ -159,20 +159,31 @@ def format_publication(entry):
             f"{publication_text}{pages_text}."
         )
 
-    if journal:
-        parts = f"{journal}, {volume}, {pages} ({year})" if volume else f"{journal} ({year})"
-        links = []
-        if arxiv:
-            links.append(f"arXiv:{arxiv}")
-        if doi:
-            links.append(f"DOI: {doi}")
-        tail = f" {'; '.join(links)}" if links else ""
-        return f"\\item {author}, “{title}”, {parts}.{tail}"
-
+    accepted_text = "Accepted for publication" if "accepted" in keyword_set(entry) else ""
+    links = []
     if arxiv:
-        return f"\\item {author}, “{title}”, arXiv:{arxiv}."
+        links.append(f"arXiv:{arxiv}")
+    if doi:
+        links.append(f"DOI: {doi}")
+    if accepted_text:
+        links.append(accepted_text)
+    if journal:
+        parts = ", ".join(p for p in (journal, volume, pages) if p)
+        if year:
+            parts += f" ({year})"
+    elif entry.get("booktitle", "").strip():
+        parts = ", ".join(p for p in (
+            sanitize_latex_text(entry.get("booktitle", "")),
+            publisher, volume, f"pp. {pages}" if pages else "", date or year
+        ) if p)
+    elif arxiv:
+        # arXiv は links に含めるため二重表示しない
+        parts = ""
+    else:
+        parts = year
+    details = "; ".join(p for p in (parts, *links) if p)
+    return f"\\item {author}, “{title}”" + (f", {details}." if details else ".")
 
-    return f"\\item {author}, “{title}”, {year}."
 
 def format_presentation(entry):
     author = format_authors_latex(entry.get("author", ""))
@@ -230,6 +241,43 @@ def publication_category(entry):
     return "coauthor"
 
 
+# 査読状況：明示タグを優先し、未指定の場合のみ書誌情報から推定する。
+# journal の有無は査読の証明ではないため、提出前に要確認。
+def review_category(entry):
+    tags = keyword_set(entry)
+    explicit = []
+    if tags & {"peer_reviewed", "accepted"}:
+        explicit.append("peer_reviewed")
+    if tags & {"preprint", "submitted", "under_review"}:
+        explicit.append("preprint")
+    if tags & {"non_peer_reviewed", "proceedings", "other_publication"}:
+        explicit.append("other")
+    if len(explicit) > 1:
+        raise ValueError(f"Conflicting review categories: {entry.get('ID', '')}")
+    if explicit:
+        return explicit[0]
+
+    entry_type = entry.get("ENTRYTYPE", "").lower()
+    journal = " ".join(entry.get("journal", "").lower().split())
+    # 会議集録は journal フィールドを持つ場合もある。
+    proceedings_markers = (
+        "j. phys. conf. ser", "j. phys.: conf. ser", "journal of physics: conference series",
+        "epj web conf", "e3s web conf", "aip conf. proc", "aip conference proceedings",
+        "proc. spie", "proceedings of spie", "proceedings of science",
+        "conference proceedings", "astron. soc. pac. conf. ser", "pos"
+    )
+    if entry_type in {"inproceedings", "conference", "proceedings", "incollection", "techreport"}:
+        return "other"
+    if journal and (journal == "pos" or any(marker in journal for marker in proceedings_markers[:-1])):
+        return "other"
+    if journal and not any(marker in journal for marker in ("arxiv", "preprint")):
+        return "peer_reviewed"  # 暫定判定：査読誌掲載を仮定
+    if entry.get("eprint", "").strip() or "arxiv" in journal or "preprint" in journal:
+        return "preprint"
+    print(f"Warning: review status unspecified: {entry.get('ID', '')}; classified as other.")
+    return "other"
+
+
 def presentation_category(entry):
     # invitedのみでは国際・国内会議の区別ができないため別枠で保持
     tags = keyword_set(entry)
@@ -255,19 +303,37 @@ books_db = load_bib(bib_books)
 papers_db = load_bib(bib_papers)
 collab_db = load_bib(bib_collab)
 for e in collab_db.entries:
-    e["keywords"] = "collaboration"
+    # 査読状況のタグを消さず、コラボレーション属性を追加
+    e["keywords"] = ", ".join(sorted(keyword_set(e) | {"collaboration"}))
 
 categorized = {
     "book": [e for e in books_db.entries if e.get("ENTRYTYPE") != "incollection"],
     "book_contribution": [e for e in books_db.entries if e.get("ENTRYTYPE") == "incollection"],
-    "first_author": [],
-    "coauthor": [],
-    "collaboration": collab_db.entries,
 }
-for e in papers_db.entries:
-    categorized[publication_category(e)].append(e)
-for k in categorized:
-    categorized[k].sort(key=get_sort_key, reverse=True)
+review_titles = {
+    "peer_reviewed": "Peer-reviewed Papers (including accepted papers)",
+    "preprint": "Preprints (not yet accepted)",
+}
+author_titles = {
+    "first_author": "First-author Papers",
+    "coauthor": "Co-authored Papers",
+    "collaboration": "Collaboration Papers",
+}
+review_groups = {status: {role: [] for role in author_titles} for status in review_titles}
+# 会議集録等は掲載・集計対象外。誤分類に気づけるよう除外時に通知する。
+for source_entries, is_collaboration in ((papers_db.entries, False), (collab_db.entries, True)):
+    for e in source_entries:
+        status = review_category(e)
+        if status not in review_groups:
+            print(f"Warning: excluded other publication: {e.get('ID', '')}; check review status if needed.")
+            continue
+        role = "collaboration" if is_collaboration else publication_category(e)
+        review_groups[status][role].append(e)
+for entries in categorized.values():
+    entries.sort(key=get_sort_key, reverse=True)
+for roles in review_groups.values():
+    for entries in roles.values():
+        entries.sort(key=get_sort_key, reverse=True)
 
 latex_publications = ""
 if categorized["book"] or categorized["book_contribution"]:
@@ -278,9 +344,15 @@ if categorized["book"] or categorized["book_contribution"]:
     latex_publications += generate_section(
         "Book Contributions", categorized["book_contribution"], format_publication, heading="subsubsection"
     )
-latex_publications += generate_section("First-author Papers", categorized["first_author"], format_publication)
-latex_publications += generate_section("Co-authored Papers", categorized["coauthor"], format_publication)
-latex_publications += generate_section("Collaboration Papers", categorized["collaboration"], format_publication)
+for status, title in review_titles.items():
+    roles = review_groups[status]
+    if not any(roles.values()):
+        continue
+    latex_publications += f"\\subsection*{{{title}}}\n"
+    for role, role_title in author_titles.items():
+        latex_publications += generate_section(
+            role_title, roles[role], format_publication, heading="subsubsection"
+        )
 
 # ---------- 発表 ----------
 pres_db = load_bib(bib_presentations)
@@ -332,10 +404,12 @@ def count_entries(entries, keyword=None):
 # 論文
 count_books = len(categorized["book"])
 count_book_contributions = len(categorized["book_contribution"])
-count_first_author = len(categorized["first_author"])
-count_coauthor = len(categorized["coauthor"])
-count_collab = len(categorized["collaboration"])
-total_pubs = count_books + count_book_contributions + count_first_author + count_coauthor + count_collab
+review_counts = {
+    status: {role: len(entries) for role, entries in roles.items()}
+    for status, roles in review_groups.items()
+}
+review_totals = {status: sum(counts.values()) for status, counts in review_counts.items()}
+total_pubs = count_books + count_book_contributions + sum(review_totals.values())
 
 # 発表
 pres_counts = {key: len(entries) for key, entries in presentation_groups.items()}
@@ -357,10 +431,23 @@ other_invited_line = (
     if pres_counts["invited"] else ""
 )
 
+def format_review_metrics(status, label):
+    counts = review_counts[status]
+    return (
+        f"\\phantom{{\\textbf{{Publications:}} }}{label}: {review_totals[status]}"
+        f" (first-author {counts['first_author']}, co-authored {counts['coauthor']}, "
+        f"collaboration {counts['collaboration']}).\\\\\n"
+    )
+
+
+review_metrics = "".join(format_review_metrics(status, label) for status, label in (
+    ("peer_reviewed", "Peer-reviewed papers"), ("preprint", "Preprints")
+))
+
 latex_metrics = f"""
 \\noindent
-\\textbf{{Publications:}} {count_books} authored book(s), {count_book_contributions} book contribution(s), {count_first_author} first-author paper(s), {count_coauthor} co-authored paper(s), {count_collab} collaboration paper(s).\\\\
-\\hspace{{1.5cm}}Total: {total_pubs}.\\\\
+\\textbf{{Publications:}} Authored books {count_books}, book contributions {count_book_contributions}.\\\\
+{review_metrics}\\phantom{{\\textbf{{Publications:}} }}Total: {total_pubs} (including preprints).\\\\
 
 \\noindent
 \\textbf{{Presentations:}} International conferences: invited {pres_counts["int_invited"]}, contributed oral {pres_counts["int_oral"]}, poster {pres_counts["int_poster"]}.\\\\
