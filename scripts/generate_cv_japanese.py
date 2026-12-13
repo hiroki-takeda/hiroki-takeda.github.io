@@ -1,11 +1,11 @@
 # scripts/generate_cv_japanese.py
 from pathlib import Path
 import re
-import bibtexparser
-from bibtexparser.bparser import BibTexParser
-from bibtexparser.customization import convert_to_unicode
-from datetime import datetime
-from cv_common import major_paper_keys, read_application, render_application, write_cv
+from bibliography import (
+    get_sort_key, group_presentations, group_publications, group_starts, keyword_set,
+    load_bib, publication_starts,
+)
+from cv_common import generate_section, major_paper_keys, read_application, render_application, write_cv
 
 # ---------- 設定 ----------
 repo_root = Path(__file__).resolve().parents[1]
@@ -13,9 +13,6 @@ application, application_output = read_application(repo_root)
 template_path = repo_root / "templates/cv_template_jap.tex"
 output_path = repo_root / "cv/cv_japanese/cv.tex"
 
-bib_books = repo_root / "bib/books_jap.bib"
-bib_papers = repo_root / "bib/papers.bib"
-bib_collab = repo_root / "bib/collaboration.bib"
 bib_presentations = repo_root / "bib/presentations.bib"
 bib_activities = repo_root / "bib/activities_jap.bib"
 
@@ -34,32 +31,6 @@ month_map = {
     "11": "11月", "nov": "11月",
     "12": "12月", "dec": "12月"
 }
-
-# ---------- ソート ----------
-def get_sort_key(entry):
-    # 書籍・分担執筆：出版日を優先
-    date = entry.get("date", "").strip()
-    if date:
-        for fmt in ("%Y-%m-%d", "%Y-%m", "%Y"):
-            try:
-                return datetime.strptime(date, fmt)
-            except ValueError:
-                pass
-
-    eprint = entry.get("eprint", "")
-    if len(eprint) >= 4 and eprint[:4].isdigit():
-        year = "20" + eprint[:2]
-        month = eprint[2:4]
-    else:
-        year = entry.get("year", "1900")
-        month_raw = entry.get("month", "01").lower()
-        month = month_map.get(month_raw, "1月").replace("月", "")
-        if len(month) == 1:
-            month = "0" + month
-    try:
-        return datetime.strptime(f"{year}-{month}", "%Y-%m")
-    except Exception:
-        return datetime.min
 
 # ---------- LaTeX文字列整形 ----------
 def sanitize_latex_text(text: str) -> str:
@@ -106,21 +77,6 @@ def format_authors_latex(raw):
                     a = f"{parts[1]} {parts[0]}"
             result.append(a)
     return ", ".join(result)
-
-def load_bib(path):
-    with open(path, encoding="utf-8") as f:
-        parser = BibTexParser()
-        parser.customization = convert_to_unicode
-        return bibtexparser.load(f, parser=parser)
-
-def generate_section(title, entries, formatter, heading="subsection"):
-    if not entries:
-        return ""
-    tex = f"\\{heading}*{{{title}}}\n\\begin{{enumerate}}\n"
-    for entry in entries:
-        tex += formatter(entry) + "\n"
-    tex += "\\end{enumerate}\n"
-    return tex
 
 def format_publication(entry):
     title = sanitize_latex_text(entry.get("title", "").strip("{}"))
@@ -207,105 +163,9 @@ def insert_between(text, begin_marker, end_marker, content):
         raise ValueError("マーカーが見つかりません")
     return text[:start + len(begin_marker)] + "\n" + content + "\n" + text[end:]
 
-# ---------- 論文・発表の分類 ----------
-def keyword_set(entry):
-    return {kw.strip().lower() for kw in entry.get("keywords", "").split(",") if kw.strip()}
-
-
-def is_takeda(name):
-    # BibTeXの姓, 名 / 名 姓の両形式に対応
-    name = re.sub(r"[{}]", "", name).strip().casefold()
-    name = re.sub(r"[.,]", " ", name)
-    name = " ".join(name.split())
-    return name in {"takeda hiroki", "hiroki takeda", "takeda h", "h takeda", "武田紘樹", "武田 紘樹"}
-
-
-def publication_category(entry):
-    # 共同筆頭著者などは明示的なkeywordsで上書き可能
-    tags = keyword_set(entry)
-    if {"first_author", "coauthor"} <= tags:
-        raise ValueError(f"Conflicting author categories: {entry.get('ID', '')}")
-    if "first_author" in tags:
-        return "first_author"
-    if "coauthor" in tags:
-        return "coauthor"
-    authors = re.split(r"\s+and\s+", entry.get("author", "").strip(), flags=re.IGNORECASE)
-    if is_takeda(authors[0]):
-        return "first_author"
-    if not any(is_takeda(a) for a in authors):
-        print(f"Warning: Takeda not identified in author field: {entry.get('ID', '')}; check coauthor classification.")
-    return "coauthor"
-
-
-# 査読状況：明示タグを優先し、未指定の場合のみ書誌情報から推定する。
-# journal の有無は査読の証明ではないため、提出前に要確認。
-def review_category(entry):
-    tags = keyword_set(entry)
-    explicit = []
-    if tags & {"peer_reviewed", "accepted"}:
-        explicit.append("peer_reviewed")
-    if tags & {"preprint", "submitted", "under_review"}:
-        explicit.append("preprint")
-    if tags & {"non_peer_reviewed", "proceedings", "other_publication"}:
-        explicit.append("other")
-    if len(explicit) > 1:
-        raise ValueError(f"Conflicting review categories: {entry.get('ID', '')}")
-    if explicit:
-        return explicit[0]
-
-    entry_type = entry.get("ENTRYTYPE", "").lower()
-    journal = " ".join(entry.get("journal", "").lower().split())
-    # 会議集録は journal フィールドを持つ場合もある。
-    proceedings_markers = (
-        "j. phys. conf. ser", "j. phys.: conf. ser", "journal of physics: conference series",
-        "epj web conf", "e3s web conf", "aip conf. proc", "aip conference proceedings",
-        "proc. spie", "proceedings of spie", "proceedings of science",
-        "conference proceedings", "astron. soc. pac. conf. ser", "pos"
-    )
-    if entry_type in {"inproceedings", "conference", "proceedings", "incollection", "techreport"}:
-        return "other"
-    if journal and (journal == "pos" or any(marker in journal for marker in proceedings_markers[:-1])):
-        return "other"
-    if journal and not any(marker in journal for marker in ("arxiv", "preprint")):
-        return "peer_reviewed"  # 暫定判定：査読誌掲載を仮定
-    if entry.get("eprint", "").strip() or "arxiv" in journal or "preprint" in journal:
-        return "preprint"
-    print(f"Warning: review status unspecified: {entry.get('ID', '')}; classified as other.")
-    return "other"
-
-
-def presentation_category(entry):
-    # invitedのみでは国際・国内会議の区別ができないため別枠で保持
-    tags = keyword_set(entry)
-    international = bool(tags & {"international", "int_invited", "int_oral", "int_poster"})
-    domestic = bool(tags & {"domestic", "dom_invited", "dom_oral", "dom_poster"})
-    if international and domestic:
-        raise ValueError(f"Conflicting presentation regions: {entry.get('ID', '')}")
-    invited = bool(tags & {"invited", "int_invited", "dom_invited"})
-    if invited:
-        if international:
-            return "int_invited"
-        if domestic:
-            return "dom_invited"
-        return "invited"
-    matches = tags & {"int_oral", "int_poster", "dom_oral", "dom_poster"}
-    if len(matches) > 1:
-        raise ValueError(f"Conflicting presentation types: {entry.get('ID', '')}")
-    return next(iter(matches), None)
-
-
-# ---------- 読み込み ----------
-books_db = load_bib(bib_books)
-papers_db = load_bib(bib_papers)
-collab_db = load_bib(bib_collab)
-for e in collab_db.entries:
-    # 査読状況のタグを消さず、コラボレーション属性を追加
-    e["keywords"] = ", ".join(sorted(keyword_set(e) | {"collaboration"}))
-
-categorized = {
-    "book": [e for e in books_db.entries if e.get("ENTRYTYPE") != "incollection"],
-    "book_contribution": [e for e in books_db.entries if e.get("ENTRYTYPE") == "incollection"],
-}
+# ---------- 出版物 ----------
+categorized, paper_groups = group_publications(repo_root / "bib", language="jap")
+publication_start_numbers = publication_starts(categorized, paper_groups)
 review_titles = {
     "peer_reviewed": "査読論文（掲載受理済みを含む）",
     "preprint": "プレプリント",
@@ -315,30 +175,16 @@ author_titles = {
     "coauthor": "共著論文",
     "collaboration": "コラボレーション論文",
 }
-paper_groups = {role: {status: [] for status in review_titles} for role in author_titles}
-# 会議集録等は掲載・集計対象外。誤分類に気づけるよう除外時に通知する。
-for source_entries, is_collaboration in ((papers_db.entries, False), (collab_db.entries, True)):
-    for e in source_entries:
-        status = review_category(e)
-        if status not in review_titles:
-            print(f"Warning: excluded other publication: {e.get('ID', '')}; check review status if needed.")
-            continue
-        role = "collaboration" if is_collaboration else publication_category(e)
-        paper_groups[role][status].append(e)
-for entries in categorized.values():
-    entries.sort(key=get_sort_key, reverse=True)
-for statuses in paper_groups.values():
-    for entries in statuses.values():
-        entries.sort(key=get_sort_key, reverse=True)
-
 latex_publications = ""
 if categorized["book"] or categorized["book_contribution"]:
     latex_publications += "\\subsection*{著書}\n"
     latex_publications += generate_section(
-        "単著・共著書", categorized["book"], format_publication, heading="subsubsection"
+        "単著・共著書", categorized["book"], format_publication, heading="subsubsection",
+        start=publication_start_numbers["book"],
     )
     latex_publications += generate_section(
-        "分担執筆", categorized["book_contribution"], format_publication, heading="subsubsection"
+        "分担執筆", categorized["book_contribution"], format_publication, heading="subsubsection",
+        start=publication_start_numbers["book_contribution"],
     )
 marked_keys = major_paper_keys(application, paper_groups)
 
@@ -350,18 +196,18 @@ def format_paper(entry):
     return item
 
 
-for role, title in author_titles.items():
-    statuses = paper_groups[role]
+for role, statuses in paper_groups.items():
+    title = author_titles[role]
     if not any(statuses.values()):
         continue
     latex_publications += f"\\subsection*{{{title}}}\n"
-    for status, status_title in review_titles.items():
+    for status, entries in statuses.items():
         latex_publications += generate_section(
-            status_title, statuses[status], format_paper, heading="subsubsection"
+            review_titles[status], entries, format_paper, heading="subsubsection",
+            start=publication_start_numbers[role, status],
         )
 
 # ---------- 発表 ----------
-pres_db = load_bib(bib_presentations)
 presentation_categories = {
     "int_invited": "国際会議・招待講演",
     "int_oral": "国際会議・一般口頭発表",
@@ -371,19 +217,14 @@ presentation_categories = {
     "dom_poster": "国内会議・ポスター発表",
     "invited": "その他の招待講演（セミナー等・区分未指定）",
 }
-presentation_groups = {key: [] for key in presentation_categories}
-for e in pres_db.entries:
-    category = presentation_category(e)
-    if category is not None:
-        presentation_groups[category].append(e)
-    else:
-        print(f"Warning: presentation category unspecified: {e.get('ID', '')}")
+presentation_groups = group_presentations(bib_presentations)
+presentation_start_numbers = group_starts(presentation_groups.items())
 
 latex_presentations = ""
-for key, title in presentation_categories.items():
-    entries = presentation_groups[key]
-    entries.sort(key=get_sort_key, reverse=True)
-    latex_presentations += generate_section(title, entries, format_presentation)
+for key, entries in presentation_groups.items():
+    latex_presentations += generate_section(
+        presentation_categories[key], entries, format_presentation, start=presentation_start_numbers[key],
+    )
 
 # ---------- 活動 ----------
 act_db = load_bib(bib_activities)

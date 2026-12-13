@@ -3,7 +3,7 @@
 ├── bib/
 │   ├── books_jap.bib          # 著書（日本語）
 │   ├── books_eng.bib          # 著書（英語）
-│   ├── papers.bib             # 論文（short）
+│   ├── papers.bib             # 論文
 │   ├── collaboration.bib      # 論文（コラボ）
 │   ├── presentations.bib      # 発表
 │   ├── activities_jap.bib     # 活動（日本語）
@@ -20,7 +20,7 @@
 
 - 更新の基本的な流れ
 1. `bib/` フォルダの BibTeXファイルを編集して論文・講演・活動情報を更新
-    - 論文: `papers.bib`(keywords = {short}を追加), `books_jap.bib` / `books_eng.bib`, `collaboration.bib`
+    - 論文: `papers.bib`, `books_jap.bib` / `books_eng.bib`, `collaboration.bib`
     - 発表: `presentations.bib`
     - 活動: `activities_jap.bib` / `activities_eng.bib`
 
@@ -53,6 +53,8 @@
 ## 公開 CV の論文区分
 
 日本語・英語ともに、主著論文、共著論文、コラボレーション論文の順に掲載し、各区分を「査読論文（掲載受理済みを含む）」と「プレプリント」に分けます。論文の分類には従来どおり BibTeX の書誌情報と `keywords` を使います。掲載受理済みの論文や共同筆頭著者は、必要に応じて `accepted` や `first_author` を明示できます。
+
+Web・日英 CV・公募用の業績リストは、出版物と発表で共通の並び順を使います。出版物は著書・分担執筆から末尾の論文まで通し番号を付け、発表は別に 1 から通し番号を付けます。日英の書籍データは同じ書籍・章に同じ BibTeX キーを使うと、翻訳された書誌情報で同じ番号を保てます。
 
 ## 公募用の履歴書・業績リスト
 

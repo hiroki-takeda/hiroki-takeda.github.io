@@ -1,13 +1,7 @@
 from pathlib import Path
-import bibtexparser
-from bibtexparser.bparser import BibTexParser
-from bibtexparser.customization import convert_to_unicode
-from datetime import datetime
+from bibliography import group_publications, keyword_set, publication_starts
 
-# --- ファイルパスの設定 ---
-bib_papers = Path("bib/papers.bib")
-bib_books = Path("bib/books_jap.bib")
-collab_file = Path("bib/collaboration.bib")
+bib_dir = Path("bib")
 template_file = Path("templates/template.html")
 output_file = Path("publications.html")
 
@@ -29,76 +23,6 @@ journal_name_map = {
     "Astrophys. J. Suppl.": "The Astrophysical Journal Supplement Series",
     "Mon. Not. Roy. Astron. Soc.": "Monthly Notices of the Royal Astronomical Society"
 }
-
-
-# --- ソート用の日付取得 ---
-def get_sort_key(entry):
-    # 書籍・分担執筆：出版日
-    date = entry.get("date", "")
-    if date:
-        for fmt in ("%Y-%m-%d", "%Y-%m", "%Y"):
-            try:
-                return datetime.strptime(date, fmt)
-            except ValueError:
-                pass
-
-    # 論文：arXiv公開年月
-    eprint = entry.get("eprint", "")
-    if len(eprint) >= 4 and eprint[:4].isdigit():
-        year = "20" + eprint[:2]
-        month = eprint[2:4]
-    else:
-        year = entry.get("year", "1900")
-        month = entry.get("month", "01")
-
-    try:
-        return datetime.strptime(f"{year}-{month}", "%Y-%m")
-    except ValueError:
-        return datetime.min
-
-
-# --- BibTeXファイルの読み込み ---
-def load_bib(path):
-    parser = BibTexParser()
-    parser.customization = convert_to_unicode
-
-    with open(path, encoding="utf-8") as f:
-        return bibtexparser.load(f, parser=parser)
-
-
-papers_db = load_bib(bib_papers)
-books_db = load_bib(bib_books)
-collab_db = load_bib(collab_file)
-
-for entry in collab_db.entries:
-    entry["keywords"] = "collaboration"
-
-
-# --- 業績をカテゴリ別に分類 ---
-entries = papers_db.entries + books_db.entries + collab_db.entries
-
-categorized = {
-    "book": [],
-    "book_contribution": [],
-    "short": [],
-    "collaboration": []
-}
-
-for entry in entries:
-    keywords = entry.get("keywords", "")
-
-    for kw in keywords.split(","):
-        kw = kw.strip()
-
-        if kw == "book" and entry.get("ENTRYTYPE") == "incollection":
-            kw = "book_contribution"
-
-        if kw in categorized:
-            categorized[kw].append(entry)
-
-# 各カテゴリ内で新しい順にソート
-for kw in categorized:
-    categorized[kw].sort(key=get_sort_key, reverse=True)
 
 
 # --- 著者表記を整形 ---
@@ -130,7 +54,7 @@ def format_authors(authors_raw):
 def format_entry_html(entry):
 
     # --- 著者名の処理 ---
-    if entry.get("keywords", "").strip() == "collaboration":
+    if "collaboration" in keyword_set(entry):
         collab = entry.get("collaboration", "Collaboration")
         authors = f"{collab} Collaboration (including <u>Hiroki Takeda</u>)"
     else:
@@ -215,62 +139,47 @@ def format_entry_html(entry):
 
 
 # --- セクション生成 ---
-def generate_section_html(title, entries, heading_level=2):
+def generate_section_html(title, entries, start, heading=2):
     if not entries:
         return ""
+    items = "\n".join(format_entry_html(entry) for entry in entries)
+    return f"<h{heading}>{title}</h{heading}>\n<ol start=\"{start}\">\n{items}\n</ol>\n"
 
-    html = f"<h{heading_level}>{title}</h{heading_level}>\n"
 
-    # Papersセクションの直後にだけリンクを挿入
-    if title == "Papers":
-        html += """
-        See also:
+books, papers = group_publications(bib_dir)
+numbers = publication_starts(books, papers)
+book_titles = {"book": "Authored Books", "book_contribution": "Book Contributions"}
+author_titles = {
+    "first_author": "First-author Papers",
+    "coauthor": "Co-authored Papers",
+    "collaboration": "Collaboration Papers",
+}
+review_titles = {
+    "peer_reviewed": "Peer-reviewed Papers (including accepted papers)",
+    "preprint": "Preprints",
+}
+
+body_html = '<h1 id="publications">Publications</h1>\n'
+if any(books.values()):
+    body_html += "<h2>Books</h2>\n"
+    for kind, entries in books.items():
+        body_html += generate_section_html(book_titles[kind], entries, numbers[kind], heading=3)
+
+if any(entries for statuses in papers.values() for entries in statuses.values()):
+    body_html += """<h2>Papers</h2>
+    See also:
         <a href="https://arxiv.org/search/?query=%22Hiroki+Takeda%22&searchtype=author&abstracts=show&order=-announced_date_first&size=50">arXiv</a>,
         <a href="https://scholar.google.com/citations?user=Cq6rALgAAAAJ&hl=ja&oi=ao">Google Scholar</a>, and
         <a href="https://inspirehep.net/authors/1684306">INSPIRE</a>.
-        """
-
-    html += "<ul>\n"
-
-    for entry in entries:
-        html += format_entry_html(entry) + "\n"
-
-    html += "</ul>\n"
-
-    return html
-
-
-# --- HTMLボディ構築 ---
-body_html = '<h1 id="publications">Publications</h1>\n'
-
-# Books
-if categorized["book"] or categorized["book_contribution"]:
-    body_html += "<h2>Books</h2>\n"
-
-    body_html += generate_section_html(
-        "Authored Books",
-        categorized["book"],
-        heading_level=3
-    )
-
-    body_html += generate_section_html(
-        "Book Contributions",
-        categorized["book_contribution"],
-        heading_level=3
-    )
-
-# Papers
-body_html += generate_section_html(
-    "Papers",
-    categorized["short"]
-)
-
-# Collaboration Papers
-body_html += generate_section_html(
-    "Collaboration Papers",
-    categorized["collaboration"]
-)
-
+"""
+    for role, statuses in papers.items():
+        if not any(statuses.values()):
+            continue
+        body_html += f"<h3>{author_titles[role]}</h3>\n"
+        for status, entries in statuses.items():
+            body_html += generate_section_html(
+                review_titles[status], entries, numbers[role, status], heading=4,
+            )
 
 # --- テンプレート読み込みと結合 ---
 with open(template_file, encoding="utf-8") as tf:

@@ -25,6 +25,16 @@ def read_application(repo_root):
     return source.read_text(encoding="utf-8"), output
 
 
+def generate_section(title, entries, formatter, heading="subsection", *, start=1):
+    if not entries:
+        return ""
+    tex = f"\\{heading}*{{{title}}}\n\\begin{{enumerate}}\n"
+    if start > 1:
+        tex += f"\\setcounter{{enumi}}{{{start - 1}}}\n"
+    tex += "".join(formatter(entry) + "\n" for entry in entries)
+    return tex + "\\end{enumerate}\n"
+
+
 def major_paper_keys(application, paper_groups):
     if application is None:
         return set()
@@ -53,7 +63,13 @@ def render_application(application, public_template, sections):
     sections["PREAMBLE"] = preamble + "\n" + r"""
 \newcommand{\cvmajoritem}{%
   \refstepcounter{enumi}%
-  \item[\ctext{\theenumi}]\ignorespaces
+  \item[\ctext{%
+    \ifnum\value{enumi}>99\relax
+      \resizebox{.95em}{!}{\theenumi}%
+    \else
+      \theenumi
+    \fi
+  }]\ignorespaces
 }
 """.strip()
     for name in ("EDUCATION", "EMPLOYMENT", "AWARDS", "GRANTS", "TEACHING", "COMMITTEES", "MEMBERSHIPS"):

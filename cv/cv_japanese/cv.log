@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  13 DEC 2026 13:56
+This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  13 DEC 2026 17:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -554,25 +554,25 @@ LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
 (Font)              scaled to size 11.09619pt on input line 210.
  [4] [5] [6] [7] [8] [9]
-Underfull \hbox (badness 1454) in paragraph at lines 290--291
+Underfull \hbox (badness 1454) in paragraph at lines 296--297
 \OT1/cmr/m/n/10 Glitches in KA-GRA O3GK with Hi-er-ar-chi-cal Veto\JY2/hmc/m/n/
 10 ” \OT1/cmr/m/n/10 , PTEP, 2025, 083F01 (2025);
  []
 
 [10] [11]
-Underfull \hbox (badness 2941) in paragraph at lines 309--310
+Underfull \hbox (badness 2941) in paragraph at lines 315--316
 \JY2/hmc/m/n/10 “\OT1/cmr/m/n/10 Search for Grav-i-ta-tional Waves As-so-ci-a
 ted with Fast Ra-dio Bursts De-tected by
  []
 
 [12]
-Underfull \hbox (badness 1297) in paragraph at lines 321--322
+Underfull \hbox (badness 1297) in paragraph at lines 327--328
 []\OT1/cmr/m/n/10 LIGO Sci-en-tific, Virgo, KA-GRA Col-lab-o-ra-tion (in-clud-i
 ng |   []   |   []),  \JY2/hmc/m/n/10 “\OT1/cmr/m/n/10 All-sky,
  []
 
 [13] [14]
-Underfull \hbox (badness 4366) in paragraph at lines 356--357
+Underfull \hbox (badness 4366) in paragraph at lines 363--364
 \OT1/cmr/m/n/10 5.0: Meth-ods for Iden-ti-fy-ing and Char-ac-ter-iz-ing Gravita
 tional-wave Tran-sients\JY2/hmc/m/n/10 ” \OT1/cmr/m/n/10 ,
  []
@@ -595,4 +595,4 @@ Here is how much of TeX's memory you used:
  934 hyphenation exceptions out of 8191
  72i,9n,79p,902b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on cv.dvi (20 pages, 107752 bytes).
+Output written on cv.dvi (20 pages, 107832 bytes).

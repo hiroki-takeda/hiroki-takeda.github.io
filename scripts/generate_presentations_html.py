@@ -1,8 +1,5 @@
 from pathlib import Path
-import bibtexparser
-from bibtexparser.bparser import BibTexParser
-from bibtexparser.customization import convert_to_unicode
-from datetime import datetime
+from bibliography import group_presentations, group_starts
 
 # --- ファイルパスの設定 ---
 bib_file = Path("bib/presentations.bib")
@@ -25,15 +22,6 @@ month_map = {
     "12": "December"
 }
 
-# --- 発表日でソートするためのキー ---
-def get_sort_key(entry):
-    year = entry.get("year", "1900")
-    month = entry.get("month", "01").zfill(2)
-    try:
-        return datetime.strptime(f"{year}-{month}", "%Y-%m")
-    except:
-        return datetime.min
-
 # --- 著者整形 ---
 def format_authors(authors_raw):
     authors = [a.strip() for a in authors_raw.replace("\n", " ").split(" and ")]
@@ -49,31 +37,6 @@ def format_authors(authors_raw):
             formatted.append(a)
     return ", ".join(formatted)
 
-# --- BibTeX 読み込み ---
-with open(bib_file, encoding="utf-8") as bf:
-    parser = BibTexParser()
-    parser.customization = convert_to_unicode
-    bib_db = bibtexparser.load(bf, parser=parser)
-
-# --- カテゴリ分類 ---
-categories = {
-    "invited": [],
-    "int_oral": [],
-    "int_poster": [],
-    "dom_oral": [],
-    "dom_poster": []
-}
-
-for entry in bib_db.entries:
-    keywords = entry.get("keywords", "")
-    for kw in keywords.split(","):
-        kw = kw.strip()
-        if kw in categories:
-            categories[kw].append(entry)
-
-for kw in categories:
-    categories[kw].sort(key=get_sort_key, reverse=True)
-
 # --- エントリをHTML化 ---
 def format_entry_html(entry):
     authors = format_authors(entry.get("author", ""))
@@ -87,27 +50,28 @@ def format_entry_html(entry):
     return f"<li>{authors},<br><i>{title}</i>,<br>{booktitle}, {address}, {date_str}.</li>"
 
 # --- セクション構築 ---
-def generate_section_html(title, entries):
+def generate_section_html(title, entries, start):
     if not entries:
         return ""
-    html = f"<h2>{title}</h2>\n<ul>\n"
-    for entry in entries:
-        html += format_entry_html(entry) + "\n"
-    html += "</ul>\n"
-    return html
+    items = "\n".join(format_entry_html(entry) for entry in entries)
+    return f"<h2>{title}</h2>\n<ol start=\"{start}\">\n{items}\n</ol>\n"
 
-# --- International Conference セクション構築（Oral/Poster） ---
-def generate_international_section_html():
-    oral_html = generate_section_html("Oral", categories["int_oral"])
-    poster_html = generate_section_html("Poster", categories["int_poster"])
-    return f"<h2>International Conference</h2>\n{oral_html}\n{poster_html}"
 
-# --- 本文HTML構築 ---
-body_html = "<h1 id=\"presentations\">Presentations</h1>\n"
-body_html += generate_section_html("Invited Talks", categories["invited"])
-body_html += generate_international_section_html()
-body_html += generate_section_html("Domestic Conference - Oral", categories["dom_oral"])
-body_html += generate_section_html("Domestic Conference - Poster", categories["dom_poster"])
+section_titles = {
+    "int_invited": "International Conferences (Invited)",
+    "int_oral": "International Conferences (Contributed Oral)",
+    "int_poster": "International Conferences (Poster)",
+    "dom_invited": "Domestic Conferences (Invited)",
+    "dom_oral": "Domestic Conferences (Contributed Oral)",
+    "dom_poster": "Domestic Conferences (Poster)",
+    "invited": "Other Invited Talks (Seminars or Unspecified)",
+}
+groups = group_presentations(bib_file)
+numbers = group_starts(groups.items())
+
+body_html = '<h1 id="presentations">Presentations</h1>\n'
+for kind, entries in groups.items():
+    body_html += generate_section_html(section_titles[kind], entries, numbers[kind])
 
 # --- テンプレートに埋め込み ---
 with open(template_file, encoding="utf-8") as tf:
