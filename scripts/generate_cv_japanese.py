@@ -2,8 +2,8 @@
 from pathlib import Path
 import re
 from bibliography import (
-    get_sort_key, group_presentations, group_publications, group_starts, keyword_set,
-    load_bib, publication_starts,
+    group_activities, group_presentations, group_publications, group_starts, keyword_set,
+    publication_starts,
 )
 from cv_common import generate_section, major_paper_keys, read_application, render_application, write_cv
 
@@ -14,7 +14,6 @@ template_path = repo_root / "templates/cv_template_jap.tex"
 output_path = repo_root / "cv/cv_japanese/cv.tex"
 
 bib_presentations = repo_root / "bib/presentations.bib"
-bib_activities = repo_root / "bib/activities_jap.bib"
 
 # ---------- 月名 ----------
 month_map = {
@@ -227,7 +226,6 @@ for key, entries in presentation_groups.items():
     )
 
 # ---------- 活動 ----------
-act_db = load_bib(bib_activities)
 activity_categories = {
     "lecture": "講演",
     "appearance": "出演",
@@ -236,18 +234,16 @@ activity_categories = {
     "others": "その他",
     "notes": "ノート"
 }
+activity_groups = group_activities(repo_root / "bib", language="jap")
+activity_start_numbers = group_starts(activity_groups.items())
+
 latex_activities = ""
-for key, title in activity_categories.items():
-    entries = [e for e in act_db.entries if key in e.get("keywords", "")]
-    entries.sort(key=get_sort_key, reverse=True)
-    latex_activities += generate_section(title, entries, format_activity)
+for key, entries in activity_groups.items():
+    latex_activities += generate_section(
+        activity_categories[key], entries, format_activity, start=activity_start_numbers[key],
+    )
 
 # ---------- 指標の集計 ----------
-def count_entries(entries, keyword=None):
-    if keyword:
-        return sum(1 for e in entries if keyword in e.get("keywords", ""))
-    return len(entries)
-
 # 論文
 count_books = len(categorized["book"])
 count_book_contributions = len(categorized["book_contribution"])
@@ -264,13 +260,7 @@ pres_counts = {key: len(entries) for key, entries in presentation_groups.items()
 total_pres = sum(pres_counts.values())
 
 # アウトリーチ
-outreach_counts = {
-    "lecture": count_entries(act_db.entries, "lecture"),
-    "appearance": count_entries(act_db.entries, "appearance"),
-    "writing": count_entries(act_db.entries, "writing"),
-    "interview": count_entries(act_db.entries, "interview"),
-    "others": count_entries(act_db.entries, "others")
-}
+outreach_counts = {key: len(entries) for key, entries in activity_groups.items() if key != "notes"}
 total_outreach = sum(outreach_counts.values())
 
 # ---------- 指標セクションを生成 ----------

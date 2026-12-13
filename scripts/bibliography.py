@@ -12,6 +12,7 @@ PRESENTATION_CATEGORIES = (
     "int_invited", "int_oral", "int_poster",
     "dom_invited", "dom_oral", "dom_poster", "invited",
 )
+ACTIVITY_CATEGORIES = ("lecture", "appearance", "writing", "interview", "others", "notes")
 MONTH_NUMBERS = {
     "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
     "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
@@ -134,16 +135,21 @@ def presentation_category(entry):
     return next(iter(matches), None)
 
 
-def group_publications(bib_dir, language="jap"):
-    japanese = {entry["ID"]: entry for entry in load_bib(bib_dir / "books_jap.bib").entries}
-    english = {entry["ID"]: entry for entry in load_bib(bib_dir / "books_eng.bib").entries}
+def localized_entries(bib_dir, stem, language):
+    japanese = {entry["ID"]: entry for entry in load_bib(bib_dir / f"{stem}_jap.bib").entries}
+    english = {entry["ID"]: entry for entry in load_bib(bib_dir / f"{stem}_eng.bib").entries}
     localized = english if language == "eng" else japanese
-    # Use the same source dates and entry order for translated editions of a record.
+    # Use the same source dates and entry order for translations of a record.
     canonical = {**japanese, **{key: entry for key, entry in english.items() if key not in japanese}}
-    books = {"book": [], "book_contribution": []}
     for entry in sorted(canonical.values(), key=get_sort_key, reverse=True):
+        yield entry, localized.get(entry["ID"], entry)
+
+
+def group_publications(bib_dir, language="jap"):
+    books = {"book": [], "book_contribution": []}
+    for entry, translated in localized_entries(bib_dir, "books", language):
         kind = "book_contribution" if entry["ENTRYTYPE"] == "incollection" else "book"
-        books[kind].append(localized.get(entry["ID"], entry))
+        books[kind].append(translated)
 
     papers = {role: {status: [] for status in REVIEW_STATUSES} for role in AUTHOR_ROLES}
     for filename, collaboration in (("papers.bib", False), ("collaboration.bib", True)):
@@ -172,6 +178,18 @@ def group_presentations(path):
         groups[kind].append(entry)
     for entries in groups.values():
         entries.sort(key=get_sort_key, reverse=True)
+    return groups
+
+
+def group_activities(bib_dir, language="jap"):
+    groups = {kind: [] for kind in ACTIVITY_CATEGORIES}
+    for entry, translated in localized_entries(bib_dir, "activities", language):
+        tags = keyword_set(entry)
+        kind = next((key for key in groups if key in tags), None)
+        if kind is None:
+            print(f"Warning: activity category unspecified: {entry['ID']}")
+            continue
+        groups[kind].append(translated)
     return groups
 
 

@@ -1,11 +1,8 @@
 from pathlib import Path
-import bibtexparser
-from bibtexparser.bparser import BibTexParser
-from bibtexparser.customization import convert_to_unicode
-from datetime import datetime
+from bibliography import group_activities, group_starts
 
 # --- ファイルパスの設定 ---
-bib_file = Path("bib/activities_jap.bib")
+bib_dir = Path("bib")
 template_file = Path("templates/template.html")
 output_file = Path("activities.html")
 
@@ -25,42 +22,6 @@ month_map = {
     "12": "12月", "dec": "12月", "december": "12月"
 }
 
-# --- BibTeX読み込み ---
-with open(bib_file, encoding="utf-8") as bf:
-    parser = BibTexParser()
-    parser.customization = convert_to_unicode
-    bib_database = bibtexparser.load(bf, parser=parser)
-
-# --- カテゴリ分け ---
-categorized = {
-    "lecture": [],
-    "appearance": [],
-    "writing": [],
-    "interview": [],
-    "others": [],
-    "notes": []
-}
-
-for entry in bib_database.entries:
-    keywords = entry.get("keywords", "")
-    for kw in keywords.split(","):
-        kw = kw.strip()
-        if kw in categorized:
-            categorized[kw].append(entry)
-
-# --- ソート関数 ---
-def get_sort_key(entry):
-    year = entry.get("year", "1900")
-    month = entry.get("month", "01").lower()
-    month_num = month_map.get(month, "1月").replace("月", "")
-    try:
-        return datetime.strptime(f"{year}-{month_num}", "%Y-%m")
-    except:
-        return datetime.min
-
-for kw in categorized:
-    categorized[kw].sort(key=get_sort_key, reverse=True)
-
 # --- 日付整形 ---
 def format_date(entry):
     month = entry.get("month", "").lower()
@@ -77,25 +38,29 @@ def format_entry_html(entry):
     return f"<li>{title},<br>{org}, {how}, {date}.</li>"
 
 # --- セクション生成 ---
-def generate_section_html(title, entries):
+def generate_section_html(title, entries, start):
     if not entries:
         return ""
-    html = f"<h2>{title}</h2>\n<ul>\n"
+    items = "\n".join(format_entry_html(entry) for entry in entries)
+    return f"<h2>{title}</h2>\n<ol start=\"{start}\">\n{items}\n</ol>\n"
 
-    for entry in entries:
-        html += format_entry_html(entry) + "\n"
-    html += "</ul>\n"
-    return html
 
 # --- HTML構築 ---
-body_html = "<h1 id=\"activities\">Activities</h1>\n"
-body_html += """ <p>ご依頼・お問い合わせは<a href="index.html#contact">Contact</a>よりご連絡ください。</p> """
-body_html += generate_section_html("講演", categorized["lecture"])
-body_html += generate_section_html("出演", categorized["appearance"])
-body_html += generate_section_html("記事", categorized["writing"])
-body_html += generate_section_html("取材", categorized["interview"])
-body_html += generate_section_html("その他", categorized["others"])
-body_html += generate_section_html("Notes", categorized["notes"])
+section_titles = {
+    "lecture": "講演",
+    "appearance": "出演",
+    "writing": "記事",
+    "interview": "取材",
+    "others": "その他",
+    "notes": "Notes",
+}
+groups = group_activities(bib_dir)
+numbers = group_starts(groups.items())
+
+body_html = '<h1 id="activities">Activities</h1>\n'
+body_html += '<p>ご依頼・お問い合わせは<a href="index.html#contact">Contact</a>よりご連絡ください。</p>\n'
+for key, entries in groups.items():
+    body_html += generate_section_html(section_titles[key], entries, numbers[key])
 
 # --- テンプレート読み込みと結合 ---
 with open(template_file, encoding="utf-8") as tf:
