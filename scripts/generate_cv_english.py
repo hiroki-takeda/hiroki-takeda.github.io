@@ -314,7 +314,7 @@ categorized = {
 }
 review_titles = {
     "peer_reviewed": "Peer-reviewed Papers (including accepted papers)",
-    "preprint": "Preprints (not yet accepted)",
+    "preprint": "Preprints",
 }
 author_titles = {
     "first_author": "First-author Papers",

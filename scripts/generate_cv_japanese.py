@@ -308,7 +308,7 @@ categorized = {
 }
 review_titles = {
     "peer_reviewed": "査読論文（掲載受理済みを含む）",
-    "preprint": "プレプリント（未受理）",
+    "preprint": "プレプリント",
 }
 author_titles = {
     "first_author": "主著論文",
