@@ -5,7 +5,10 @@ from bibliography import (
     group_activities, group_presentations, group_publications, group_starts, keyword_set,
     publication_starts,
 )
-from cv_common import generate_section, major_paper_keys, read_application, render_application, write_cv
+from cv_common import (
+    format_presentation_metrics, generate_section, major_paper_keys, read_application,
+    render_application, write_cv,
+)
 
 # ---------- 設定 ----------
 repo_root = Path(__file__).resolve().parents[1]
@@ -208,10 +211,10 @@ for role, statuses in paper_groups.items():
 
 # ---------- 発表 ----------
 presentation_categories = {
-    "int_invited": "国際会議・招待講演",
+    "int_invited": "招待講演・国際",
     "int_oral": "国際会議・一般口頭発表",
     "int_poster": "国際会議・ポスター発表",
-    "dom_invited": "国内会議・招待講演",
+    "dom_invited": "招待講演・国内",
     "dom_oral": "国内会議・一般口頭発表",
     "dom_poster": "国内会議・ポスター発表",
     "invited": "その他の招待講演（セミナー等・区分未指定）",
@@ -257,16 +260,20 @@ total_pubs = count_books + count_book_contributions + sum(
 
 # 発表
 pres_counts = {key: len(entries) for key, entries in presentation_groups.items()}
-total_pres = sum(pres_counts.values())
 
 # アウトリーチ
 outreach_counts = {key: len(entries) for key, entries in activity_groups.items() if key != "notes"}
 total_outreach = sum(outreach_counts.values())
 
 # ---------- 指標セクションを生成 ----------
-other_invited_line = (
-    f"\\phantom{{\\textbf{{講演:}} }}その他の招待講演（セミナー等・区分未指定） {pres_counts['invited']}.\\\\\n"
-    if pres_counts["invited"] else ""
+presentation_metrics = format_presentation_metrics(
+    "発表", pres_counts,
+    (
+        ("招待講演", (("int_invited", "国際"), ("dom_invited", "国内"), ("invited", "区分未指定"))),
+        ("国際会議", (("int_oral", "口頭一般"), ("int_poster", "ポスター発表"))),
+        ("国内会議", (("dom_oral", "口頭一般"), ("dom_poster", "ポスター発表"))),
+    ),
+    "合計",
 )
 
 paper_metrics = "".join(
@@ -281,9 +288,7 @@ latex_metrics = f"""
 {paper_metrics}\\phantom{{\\textbf{{出版物:}} }}合計{total_pubs}件（プレプリントを含む）.\\\\
 
 \\noindent
-\\textbf{{講演:}} 国際会議: 招待 {pres_counts["int_invited"]}, 口頭一般 {pres_counts["int_oral"]}, ポスター発表 {pres_counts["int_poster"]}.\\\\
-\\phantom{{\\textbf{{講演:}} }}国内会議: 招待 {pres_counts["dom_invited"]}, 口頭一般 {pres_counts["dom_oral"]}, ポスター発表 {pres_counts["dom_poster"]}.\\\\
-{other_invited_line}\\phantom{{\\textbf{{講演:}} }}合計 {total_pres}.\\\\
+{presentation_metrics}
 
 \\noindent
 \\textbf{{アウトリーチ活動:}} 講演{outreach_counts["lecture"]}. メディア出演{outreach_counts["appearance"]}. 執筆{outreach_counts["writing"]}. 取材{outreach_counts["interview"]}. その他{outreach_counts["others"]}.\\\\

@@ -5,7 +5,10 @@ from bibliography import (
     group_activities, group_presentations, group_publications, group_starts, keyword_set,
     publication_starts,
 )
-from cv_common import generate_section, major_paper_keys, read_application, render_application, write_cv
+from cv_common import (
+    format_presentation_metrics, generate_section, major_paper_keys, read_application,
+    render_application, write_cv,
+)
 
 # ---------- 設定 ----------
 repo_root = Path(__file__).resolve().parents[1]
@@ -210,10 +213,10 @@ for role, statuses in paper_groups.items():
 
 # ---------- 発表 ----------
 presentation_categories = {
-    "int_invited": "International Conferences (Invited)",
+    "int_invited": "Invited Talks -- International",
     "int_oral": "International Conferences (Contributed Oral)",
     "int_poster": "International Conferences (Poster)",
-    "dom_invited": "Domestic Conferences (Invited)",
+    "dom_invited": "Invited Talks -- Domestic",
     "dom_oral": "Domestic Conferences (Contributed Oral)",
     "dom_poster": "Domestic Conferences (Poster)",
     "invited": "Other Invited Talks (Seminars or Unspecified)",
@@ -259,16 +262,20 @@ total_pubs = count_books + count_book_contributions + sum(
 
 # 発表
 pres_counts = {key: len(entries) for key, entries in presentation_groups.items()}
-total_pres = sum(pres_counts.values())
 
 # アウトリーチ
 outreach_counts = {key: len(entries) for key, entries in activity_groups.items() if key != "notes"}
 total_outreach = sum(outreach_counts.values())
 
 # ---------- 指標セクションを生成 ----------
-other_invited_line = (
-    f"\\phantom{{\\textbf{{Presentations:}} }}Other invited talks (seminars or unspecified): {pres_counts['invited']}.\\\\\n"
-    if pres_counts["invited"] else ""
+presentation_metrics = format_presentation_metrics(
+    "Presentations", pres_counts,
+    (
+        ("Invited talks", (("int_invited", "international"), ("dom_invited", "domestic"), ("invited", "unspecified"))),
+        ("International conferences", (("int_oral", "contributed oral"), ("int_poster", "poster"))),
+        ("Domestic conferences", (("dom_oral", "contributed oral"), ("dom_poster", "poster"))),
+    ),
+    "Total:",
 )
 
 paper_metrics = "".join(
@@ -283,9 +290,7 @@ latex_metrics = f"""
 {paper_metrics}\\phantom{{\\textbf{{Publications:}} }}Total: {total_pubs} (including preprints).\\\\
 
 \\noindent
-\\textbf{{Presentations:}} International conferences: invited {pres_counts["int_invited"]}, contributed oral {pres_counts["int_oral"]}, poster {pres_counts["int_poster"]}.\\\\
-\\phantom{{\\textbf{{Presentations:}} }}Domestic conferences: invited {pres_counts["dom_invited"]}, contributed oral {pres_counts["dom_oral"]}, poster {pres_counts["dom_poster"]}.\\\\
-{other_invited_line}\\phantom{{\\textbf{{Presentations:}} }}Total: {total_pres}.\\\\
+{presentation_metrics}
 
 \\noindent
 \\textbf{{Outreach:}} Lectures {outreach_counts["lecture"]}. Media appearances {outreach_counts["appearance"]}. Writing {outreach_counts["writing"]}. Interviews {outreach_counts["interview"]}. Others {outreach_counts["others"]}.\\\\

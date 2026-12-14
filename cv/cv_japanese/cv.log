@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  13 DEC 2026 17:48
+This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  14 DEC 2026 16:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -259,35 +259,52 @@ Package pxjahyper Info: The setup for hyperref 'unicode' is applied.
 Package: ulem 2019/11/18
 \ULdepth=\dimen178
 )
+(/usr/local/texlive/2024/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
+\LTleft=\skip53
+\LTright=\skip54
+\LTpre=\skip55
+\LTpost=\skip56
+\LTchunksize=\count280
+\LTcapwidth=\dimen179
+\LT@head=\box73
+\LT@firsthead=\box74
+\LT@foot=\box75
+\LT@lastfoot=\box76
+\LT@gbox=\box77
+\LT@cols=\count281
+\LT@rows=\count282
+\c@LT@tables=\count283
+\c@LT@chunks=\count284
+\LT@p@ftn=\toks21
+)
+(/usr/local/texlive/2024/texmf-dist/tex/latex/needspace/needspace.sty
+Package: needspace 2010/09/12 v1.3d reserve vertical space
+)
 (/usr/local/texlive/2024/texmf-dist/tex/latex/tools/multicol.sty
 Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
-\c@tracingmulticols=\count280
-\mult@box=\box73
-\multicol@leftmargin=\dimen179
-\c@unbalance=\count281
-\c@collectmore=\count282
-\doublecol@number=\count283
-\multicoltolerance=\count284
-\multicolpretolerance=\count285
-\full@width=\dimen180
-\page@free=\dimen181
-\premulticols=\dimen182
-\postmulticols=\dimen183
-\multicolsep=\skip53
-\multicolbaselineskip=\skip54
-\partial@page=\box74
-\last@line=\box75
-\mc@boxedresult=\box76
-\maxbalancingoverflow=\dimen184
-\mult@rightbox=\box77
-\mult@grightbox=\box78
-\mult@firstbox=\box79
-\mult@gfirstbox=\box80
-\@tempa=\box81
-\@tempa=\box82
-\@tempa=\box83
-\@tempa=\box84
-\@tempa=\box85
+\c@tracingmulticols=\count285
+\mult@box=\box78
+\multicol@leftmargin=\dimen180
+\c@unbalance=\count286
+\c@collectmore=\count287
+\doublecol@number=\count288
+\multicoltolerance=\count289
+\multicolpretolerance=\count290
+\full@width=\dimen181
+\page@free=\dimen182
+\premulticols=\dimen183
+\postmulticols=\dimen184
+\multicolsep=\skip57
+\multicolbaselineskip=\skip58
+\partial@page=\box79
+\last@line=\box80
+\mc@boxedresult=\box81
+\maxbalancingoverflow=\dimen185
+\mult@rightbox=\box82
+\mult@grightbox=\box83
+\mult@firstbox=\box84
+\mult@gfirstbox=\box85
 \@tempa=\box86
 \@tempa=\box87
 \@tempa=\box88
@@ -319,15 +336,20 @@ Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
 \@tempa=\box114
 \@tempa=\box115
 \@tempa=\box116
-\c@minrows=\count286
-\c@columnbadness=\count287
-\c@finalcolumnbadness=\count288
-\last@try=\dimen185
-\multicolovershoot=\dimen186
-\multicolundershoot=\dimen187
-\mult@nat@firstbox=\box117
-\colbreak@box=\box118
-\mc@col@check@num=\count289
+\@tempa=\box117
+\@tempa=\box118
+\@tempa=\box119
+\@tempa=\box120
+\@tempa=\box121
+\c@minrows=\count291
+\c@columnbadness=\count292
+\c@finalcolumnbadness=\count293
+\last@try=\dimen186
+\multicolovershoot=\dimen187
+\multicolundershoot=\dimen188
+\mult@nat@firstbox=\box122
+\colbreak@box=\box123
+\mc@col@check@num=\count294
 )
 (/usr/local/texlive/2024/texmf-dist/tex/platex/japanese-otf/otf.sty
 Package: otf 2023/10/09 TeX JP org, v1.7b8 psitau, u0.30 ttk
@@ -349,10 +371,10 @@ LaTeX Font Info:    Overwriting math alphabet `\mathgt' in version `bold'
 (/usr/local/texlive/2024/texmf-dist/tex/platex/japanese-otf/ajmacros.sty
 Package: ajmacros 2019/04/01 21:00 iNOUE Koich! <inoue@ma.ns.musashi-tech.ac.jp
 >
-\@tempcntc=\count290
-\@tempcntd=\count291
-\@tempcnte=\count292
-\@tempcntf=\count293
+\@tempcntc=\count295
+\@tempcntd=\count296
+\@tempcnte=\count297
+\@tempcntf=\count298
 )
 Package pxjahyper Info: Loaded 'pxjahyper-ajm.def'.
 
@@ -360,45 +382,45 @@ Package pxjahyper Info: Loaded 'pxjahyper-ajm.def'.
 File: pxjahyper-ajm.def 2023/03/01 v1.3
 ))
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 9.24683pt on input line 47.
+(Font)              scaled to size 9.24683pt on input line 57.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 9.24683pt on input line 47.
+(Font)              scaled to size 9.24683pt on input line 57.
 
 (/usr/local/texlive/2024/texmf-dist/tex/latex/l3backend/l3backend-dvips.def
 File: l3backend-dvips.def 2024-03-14 L3 backend support: dvips
-\l__pdf_internal_box=\box119
-\g__pdf_backend_object_int=\count294
-\l__pdf_backend_content_box=\box120
-\l__pdf_backend_model_box=\box121
-\g__pdf_backend_annotation_int=\count295
-\g__pdf_backend_link_int=\count296
-\g__pdf_backend_link_sf_int=\count297
+\l__pdf_internal_box=\box124
+\g__pdf_backend_object_int=\count299
+\l__pdf_backend_content_box=\box125
+\l__pdf_backend_model_box=\box126
+\g__pdf_backend_annotation_int=\count300
+\g__pdf_backend_link_int=\count301
+\g__pdf_backend_link_sf_int=\count302
 )
 (./cv.aux)
 \openout1 = `cv.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
-LaTeX Font Info:    Checking defaults for JY2/mc/m/n on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
-LaTeX Font Info:    Checking defaults for JT2/mc/m/n on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 47.
-LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for JY2/mc/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for JT2/mc/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 57.
+LaTeX Font Info:    ... okay on input line 57.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: dvips
@@ -449,130 +471,86 @@ File: dvipdfmx.def 2022/09/22 v5.0m Graphics/color driver for dvipdfmx
 File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
 )
 (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/mathcolor.ltx))
-Package hyperref Info: Link coloring ON on input line 47.
+Package hyperref Info: Link coloring ON on input line 57.
 
 (./cv.out) (./cv.out)
 \@outlinefile=\write3
 \openout3 = `cv.out'.
 
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 19.17792pt on input line 50.
+(Font)              scaled to size 19.17792pt on input line 60.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 19.17792pt on input line 50.
+(Font)              scaled to size 19.17792pt on input line 60.
 LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 19.17792pt on input line 50.
+(Font)              scaled to size 19.17792pt on input line 60.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 19.17792pt on input line 50.
+(Font)              scaled to size 19.17792pt on input line 60.
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 13.31541pt on input line 52.
+(Font)              scaled to size 13.31541pt on input line 62.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 13.31541pt on input line 52.
+(Font)              scaled to size 13.31541pt on input line 62.
 LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 13.31541pt on input line 52.
+(Font)              scaled to size 13.31541pt on input line 62.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 13.31541pt on input line 52.
+(Font)              scaled to size 13.31541pt on input line 62.
 LaTeX Font Info:    Font shape `JT2/hmc/bx/n' in size <10> not available
-(Font)              Font shape `JT2/hgt/m/n' tried instead on input line 62.
+(Font)              Font shape `JT2/hgt/m/n' tried instead on input line 72.
 LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 9.24683pt on input line 62.
+(Font)              scaled to size 9.24683pt on input line 72.
 LaTeX Font Info:    Font shape `JY2/hmc/bx/n' in size <10> not available
-(Font)              Font shape `JY2/hgt/m/n' tried instead on input line 62.
+(Font)              Font shape `JY2/hgt/m/n' tried instead on input line 72.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 9.24683pt on input line 62.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 86.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 86.
-LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 6.47278pt on input line 86.
-LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 4.62341pt on input line 86.
+(Font)              scaled to size 9.24683pt on input line 72.
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 7.39746pt on input line 88.
+(Font)              scaled to size 7.39746pt on input line 97.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 7.39746pt on input line 88.
+(Font)              scaled to size 7.39746pt on input line 97.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 88.
+(Font)              No change on input line 97.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 89.
+(Font)              No change on input line 98.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 90.
+(Font)              No change on input line 99.
+ [1
 
-Underfull \hbox (badness 10000) in paragraph at lines 85--93
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 96--107
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 110--121
-
- []
-
-[1
-
-]
-Overfull \hbox (0.57901pt too wide) in alignment at lines 125--135
-[] []
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 124--137
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 140--149
-
- []
-
-[2]
-Underfull \hbox (badness 10000) in paragraph at lines 151--159
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 162--173
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 176--186
-
- []
-
-[3]
+] [2] [3]
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 210.
+(Font)              scaled to size 11.09619pt on input line 213.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 210.
+(Font)              scaled to size 11.09619pt on input line 213.
 LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 210.
+(Font)              scaled to size 11.09619pt on input line 213.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 210.
- [4] [5] [6] [7] [8] [9]
-Underfull \hbox (badness 1454) in paragraph at lines 296--297
+(Font)              scaled to size 11.09619pt on input line 213.
+ [4] [5] [6] [7] [8]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 296.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 296.
+LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
+(Font)              scaled to size 6.47278pt on input line 296.
+LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
+(Font)              scaled to size 4.62341pt on input line 296.
+ [9]
+Underfull \hbox (badness 1454) in paragraph at lines 299--300
 \OT1/cmr/m/n/10 Glitches in KA-GRA O3GK with Hi-er-ar-chi-cal Veto\JY2/hmc/m/n/
 10 ” \OT1/cmr/m/n/10 , PTEP, 2025, 083F01 (2025);
  []
 
-[10] [11]
-Underfull \hbox (badness 2941) in paragraph at lines 315--316
+[10]
+Underfull \hbox (badness 2941) in paragraph at lines 318--319
 \JY2/hmc/m/n/10 “\OT1/cmr/m/n/10 Search for Grav-i-ta-tional Waves As-so-ci-a
 ted with Fast Ra-dio Bursts De-tected by
  []
 
-[12]
-Underfull \hbox (badness 1297) in paragraph at lines 327--328
+[11]
+Underfull \hbox (badness 1297) in paragraph at lines 330--331
 []\OT1/cmr/m/n/10 LIGO Sci-en-tific, Virgo, KA-GRA Col-lab-o-ra-tion (in-clud-i
 ng |   []   |   []),  \JY2/hmc/m/n/10 “\OT1/cmr/m/n/10 All-sky,
  []
 
-[13] [14]
-Underfull \hbox (badness 4366) in paragraph at lines 363--364
+[12] [13] [14]
+Underfull \hbox (badness 4366) in paragraph at lines 366--367
 \OT1/cmr/m/n/10 5.0: Meth-ods for Iden-ti-fy-ing and Char-ac-ter-iz-ing Gravita
 tional-wave Tran-sients\JY2/hmc/m/n/10 ” \OT1/cmr/m/n/10 ,
  []
@@ -587,12 +565,12 @@ Package rerunfilecheck Info: File `cv.out' has not changed.
 (rerunfilecheck)             Checksum: 05B9FF7757FE6A446D8F294B02146D28;54.
  ) 
 Here is how much of TeX's memory you used:
- 11840 strings out of 474762
- 180476 string characters out of 5758587
+ 11968 strings out of 474762
+ 182503 string characters out of 5758587
  1934338 words of memory out of 5000000
- 34107 multiletter control sequences out of 15000+600000
+ 34228 multiletter control sequences out of 15000+600000
  598261 words of font info for 90 fonts, out of 8000000 for 9000
  934 hyphenation exceptions out of 8191
- 72i,9n,79p,902b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,6n,79p,902b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on cv.dvi (20 pages, 107848 bytes).
+Output written on cv.dvi (20 pages, 107504 bytes).

@@ -35,6 +35,20 @@ def generate_section(title, entries, formatter, heading="subsection", *, start=1
     return tex + "\\end{enumerate}\n"
 
 
+def format_presentation_metrics(title, counts, groups, total_label):
+    lines = []
+    for heading, categories in groups:
+        entries = [f"{label} {counts[key]}" for key, label in categories if counts[key]]
+        if entries:
+            prefix = f"{heading}: " if heading else ""
+            lines.append(prefix + ", ".join(entries) + ".")
+    lines.append(f"{total_label} {sum(counts.values())}.")
+    label = f"\\textbf{{{title}:}} "
+    linebreak = "\\\\\n"
+    indent = f"\\phantom{{{label}}}"
+    return label + (linebreak + indent).join(lines) + linebreak
+
+
 def major_paper_keys(application, paper_groups):
     if application is None:
         return set()

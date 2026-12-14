@@ -58,10 +58,10 @@ def generate_section_html(title, entries, start):
 
 
 section_titles = {
-    "int_invited": "International Conferences (Invited)",
+    "int_invited": "Invited Talks – International",
     "int_oral": "International Conferences (Contributed Oral)",
     "int_poster": "International Conferences (Poster)",
-    "dom_invited": "Domestic Conferences (Invited)",
+    "dom_invited": "Invited Talks – Domestic",
     "dom_oral": "Domestic Conferences (Contributed Oral)",
     "dom_poster": "Domestic Conferences (Poster)",
     "invited": "Other Invited Talks (Seminars or Unspecified)",

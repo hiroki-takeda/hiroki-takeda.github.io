@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  13 DEC 2026 17:48
+This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  14 DEC 2026 16:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -239,35 +239,52 @@ Package pxjahyper Info: The setup for hyperref 'unicode' is applied.
 Package: ulem 2019/11/18
 \ULdepth=\dimen173
 )
+(/usr/local/texlive/2024/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
+\LTleft=\skip52
+\LTright=\skip53
+\LTpre=\skip54
+\LTpost=\skip55
+\LTchunksize=\count279
+\LTcapwidth=\dimen174
+\LT@head=\box72
+\LT@firsthead=\box73
+\LT@foot=\box74
+\LT@lastfoot=\box75
+\LT@gbox=\box76
+\LT@cols=\count280
+\LT@rows=\count281
+\c@LT@tables=\count282
+\c@LT@chunks=\count283
+\LT@p@ftn=\toks21
+)
+(/usr/local/texlive/2024/texmf-dist/tex/latex/needspace/needspace.sty
+Package: needspace 2010/09/12 v1.3d reserve vertical space
+)
 (/usr/local/texlive/2024/texmf-dist/tex/latex/tools/multicol.sty
 Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
-\c@tracingmulticols=\count279
-\mult@box=\box72
-\multicol@leftmargin=\dimen174
-\c@unbalance=\count280
-\c@collectmore=\count281
-\doublecol@number=\count282
-\multicoltolerance=\count283
-\multicolpretolerance=\count284
-\full@width=\dimen175
-\page@free=\dimen176
-\premulticols=\dimen177
-\postmulticols=\dimen178
-\multicolsep=\skip52
-\multicolbaselineskip=\skip53
-\partial@page=\box73
-\last@line=\box74
-\mc@boxedresult=\box75
-\maxbalancingoverflow=\dimen179
-\mult@rightbox=\box76
-\mult@grightbox=\box77
-\mult@firstbox=\box78
-\mult@gfirstbox=\box79
-\@tempa=\box80
-\@tempa=\box81
-\@tempa=\box82
-\@tempa=\box83
-\@tempa=\box84
+\c@tracingmulticols=\count284
+\mult@box=\box77
+\multicol@leftmargin=\dimen175
+\c@unbalance=\count285
+\c@collectmore=\count286
+\doublecol@number=\count287
+\multicoltolerance=\count288
+\multicolpretolerance=\count289
+\full@width=\dimen176
+\page@free=\dimen177
+\premulticols=\dimen178
+\postmulticols=\dimen179
+\multicolsep=\skip56
+\multicolbaselineskip=\skip57
+\partial@page=\box78
+\last@line=\box79
+\mc@boxedresult=\box80
+\maxbalancingoverflow=\dimen180
+\mult@rightbox=\box81
+\mult@grightbox=\box82
+\mult@firstbox=\box83
+\mult@gfirstbox=\box84
 \@tempa=\box85
 \@tempa=\box86
 \@tempa=\box87
@@ -299,15 +316,20 @@ Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
 \@tempa=\box113
 \@tempa=\box114
 \@tempa=\box115
-\c@minrows=\count285
-\c@columnbadness=\count286
-\c@finalcolumnbadness=\count287
-\last@try=\dimen180
-\multicolovershoot=\dimen181
-\multicolundershoot=\dimen182
-\mult@nat@firstbox=\box116
-\colbreak@box=\box117
-\mc@col@check@num=\count288
+\@tempa=\box116
+\@tempa=\box117
+\@tempa=\box118
+\@tempa=\box119
+\@tempa=\box120
+\c@minrows=\count290
+\c@columnbadness=\count291
+\c@finalcolumnbadness=\count292
+\last@try=\dimen181
+\multicolovershoot=\dimen182
+\multicolundershoot=\dimen183
+\mult@nat@firstbox=\box121
+\colbreak@box=\box122
+\mc@col@check@num=\count293
 )
 (/usr/local/texlive/2024/texmf-dist/tex/platex/japanese-otf/otf.sty
 Package: otf 2023/10/09 TeX JP org, v1.7b8 psitau, u0.30 ttk
@@ -315,10 +337,10 @@ Package: otf 2023/10/09 TeX JP org, v1.7b8 psitau, u0.30 ttk
 (/usr/local/texlive/2024/texmf-dist/tex/platex/japanese-otf/ajmacros.sty
 Package: ajmacros 2019/04/01 21:00 iNOUE Koich! <inoue@ma.ns.musashi-tech.ac.jp
 >
-\@tempcntc=\count289
-\@tempcntd=\count290
-\@tempcnte=\count291
-\@tempcntf=\count292
+\@tempcntc=\count294
+\@tempcntd=\count295
+\@tempcnte=\count296
+\@tempcntf=\count297
 )
 Package pxjahyper Info: Loaded 'pxjahyper-ajm.def'.
 
@@ -340,10 +362,10 @@ Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
 
 (/usr/local/texlive/2024/texmf-dist/tex/generic/xkeyval/xkeyval.tex
 (/usr/local/texlive/2024/texmf-dist/tex/generic/xkeyval/xkvutils.tex
-\XKV@toks=\toks21
-\XKV@tempa@toks=\toks22
+\XKV@toks=\toks22
+\XKV@tempa@toks=\toks23
 )
-\XKV@depth=\count293
+\XKV@depth=\count298
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 ))
 (/usr/local/texlive/2024/texmf-dist/tex/latex/base/textcomp.sty
@@ -379,44 +401,44 @@ LaTeX Warning: Command \underline  has changed.
 
 )
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 11.54663pt on input line 52.
+(Font)              scaled to size 11.54663pt on input line 62.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 11.54663pt on input line 52.
+(Font)              scaled to size 11.54663pt on input line 62.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/l3backend/l3backend-dvips.def
 File: l3backend-dvips.def 2024-03-14 L3 backend support: dvips
-\l__pdf_internal_box=\box118
-\g__pdf_backend_object_int=\count294
-\l__pdf_backend_content_box=\box119
-\l__pdf_backend_model_box=\box120
-\g__pdf_backend_annotation_int=\count295
-\g__pdf_backend_link_int=\count296
-\g__pdf_backend_link_sf_int=\count297
+\l__pdf_internal_box=\box123
+\g__pdf_backend_object_int=\count299
+\l__pdf_backend_content_box=\box124
+\l__pdf_backend_model_box=\box125
+\g__pdf_backend_annotation_int=\count300
+\g__pdf_backend_link_int=\count301
+\g__pdf_backend_link_sf_int=\count302
 )
 (./cv.aux)
 \openout1 = `cv.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
-LaTeX Font Info:    Checking defaults for JY2/mc/m/n on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
-LaTeX Font Info:    Checking defaults for JT2/mc/m/n on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 52.
-LaTeX Font Info:    ... okay on input line 52.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for JY2/mc/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for JT2/mc/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 62.
+LaTeX Font Info:    ... okay on input line 62.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: dvips
@@ -467,253 +489,214 @@ File: dvipdfmx.def 2022/09/22 v5.0m Graphics/color driver for dvipdfmx
 File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
 )
 (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/mathcolor.ltx))
-Package hyperref Info: Link coloring ON on input line 52.
+Package hyperref Info: Link coloring ON on input line 62.
 
 (./cv.out) (./cv.out)
 \@outlinefile=\write3
 \openout3 = `cv.out'.
 
-\c@mv@tabular=\count298
-\c@mv@boldtabular=\count299
+\c@mv@tabular=\count303
+\c@mv@boldtabular=\count304
  (I search kanjifont definition file: . . )
 (I search font definition file: . . . . . . . . . )
 LaTeX Font Info:    Trying to load font information for JT2+GilliusADF-LF on in
-put line 56.
-LaTeX Font Info:    No file JT2GilliusADF-LF.fd. on input line 56.
+put line 66.
+LaTeX Font Info:    No file JT2GilliusADF-LF.fd. on input line 66.
 
 
 LaTeX Font Warning: Font shape `JT2/GilliusADF-LF/m/n' undefined
-(Font)              using `JT2/hmc/m/n' instead on input line 56.
+(Font)              using `JT2/hmc/m/n' instead on input line 66.
 
 LaTeX Font Info:    Trying to load font information for JY2+GilliusADF-LF on in
-put line 56.
-LaTeX Font Info:    No file JY2GilliusADF-LF.fd. on input line 56.
+put line 66.
+LaTeX Font Info:    No file JY2GilliusADF-LF.fd. on input line 66.
 
 LaTeX Font Warning: Font shape `JY2/GilliusADF-LF/m/n' undefined
-(Font)              using `JY2/hmc/m/n' instead on input line 56.
+(Font)              using `JY2/hmc/m/n' instead on input line 66.
 
 LaTeX Font Info:    Trying to load font information for OT1+GilliusADF-LF on in
-put line 56.
+put line 66.
 (/usr/local/texlive/2024/texmf-dist/tex/latex/gillius/OT1GilliusADF-LF.fd
 File: OT1GilliusADF-LF.fd 2013/11/03 (autoinst) Font definitions for OT1/Gilliu
 sADF-LF.
 )
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/m/n' will be
-(Font)              scaled to size 12.0pt on input line 56.
+(Font)              scaled to size 12.0pt on input line 66.
 LaTeX Font Info:    Font shape `JT2/GilliusADF-LF/m/n' will be
-(Font)              scaled to size 11.54663pt on input line 56.
+(Font)              scaled to size 11.54663pt on input line 66.
 LaTeX Font Info:    Font shape `JY2/GilliusADF-LF/m/n' will be
-(Font)              scaled to size 11.54663pt on input line 56.
+(Font)              scaled to size 11.54663pt on input line 66.
 LaTeX Font Info:    Font shape `JT2/GilliusADF-LF/m/n' will be
-(Font)              scaled to size 23.94002pt on input line 56.
+(Font)              scaled to size 23.94002pt on input line 66.
 LaTeX Font Info:    Font shape `JY2/GilliusADF-LF/m/n' will be
-(Font)              scaled to size 23.94002pt on input line 56.
+(Font)              scaled to size 23.94002pt on input line 66.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/m/n' will be
-(Font)              scaled to size 24.88pt on input line 56.
+(Font)              scaled to size 24.88pt on input line 66.
 
 
 LaTeX Font Warning: Font shape `JT2/GilliusADF-LF/b/n' undefined
-(Font)              using `JT2/GilliusADF-LF/m/n' instead on input line 56.
+(Font)              using `JT2/GilliusADF-LF/m/n' instead on input line 66.
 
 
 LaTeX Font Warning: Font shape `JY2/GilliusADF-LF/b/n' undefined
-(Font)              using `JY2/GilliusADF-LF/m/n' instead on input line 56.
+(Font)              using `JY2/GilliusADF-LF/m/n' instead on input line 66.
 
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
-(Font)              scaled to size 24.88pt on input line 56.
+(Font)              scaled to size 24.88pt on input line 66.
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 16.62714pt on input line 58.
+(Font)              scaled to size 16.62714pt on input line 68.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 16.62714pt on input line 58.
+(Font)              scaled to size 16.62714pt on input line 68.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/m/n' will be
-(Font)              scaled to size 17.28pt on input line 58.
-
-LaTeX Font Warning: Font shape `JY2/hmc/b/n' undefined
-(Font)              using `JY2/hmc/bx/n' instead on input line 58.
-
-LaTeX Font Info:    Font shape `JT2/hmc/bx/n' in size <17.28> not available
-(Font)              Font shape `JT2/hgt/m/n' tried instead on input line 58.
-LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 16.62714pt on input line 58.
-LaTeX Font Info:    Font shape `JY2/hmc/bx/n' in size <17.28> not available
-(Font)              Font shape `JY2/hgt/m/n' tried instead on input line 58.
-LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 16.62714pt on input line 58.
-LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
-(Font)              scaled to size 17.28pt on input line 58.
-LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 13.85594pt on input line 68.
-LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 13.85594pt on input line 68.
-LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/m/n' will be
-(Font)              scaled to size 14.4pt on input line 68.
+(Font)              scaled to size 17.28pt on input line 68.
 
 LaTeX Font Warning: Font shape `JY2/hmc/b/n' undefined
 (Font)              using `JY2/hmc/bx/n' instead on input line 68.
 
-LaTeX Font Info:    Font shape `JT2/hmc/bx/n' in size <14.4> not available
+LaTeX Font Info:    Font shape `JT2/hmc/bx/n' in size <17.28> not available
 (Font)              Font shape `JT2/hgt/m/n' tried instead on input line 68.
 LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 13.85594pt on input line 68.
-LaTeX Font Info:    Font shape `JY2/hmc/bx/n' in size <14.4> not available
+(Font)              scaled to size 16.62714pt on input line 68.
+LaTeX Font Info:    Font shape `JY2/hmc/bx/n' in size <17.28> not available
 (Font)              Font shape `JY2/hgt/m/n' tried instead on input line 68.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 13.85594pt on input line 68.
+(Font)              scaled to size 16.62714pt on input line 68.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
-(Font)              scaled to size 14.4pt on input line 68.
+(Font)              scaled to size 17.28pt on input line 68.
+LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
+(Font)              scaled to size 13.85594pt on input line 78.
+LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
+(Font)              scaled to size 13.85594pt on input line 78.
+LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/m/n' will be
+(Font)              scaled to size 14.4pt on input line 78.
 
 LaTeX Font Warning: Font shape `JY2/hmc/b/n' undefined
-(Font)              using `JY2/hmc/bx/n' instead on input line 80.
+(Font)              using `JY2/hmc/bx/n' instead on input line 78.
+
+LaTeX Font Info:    Font shape `JT2/hmc/bx/n' in size <14.4> not available
+(Font)              Font shape `JT2/hgt/m/n' tried instead on input line 78.
+LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
+(Font)              scaled to size 13.85594pt on input line 78.
+LaTeX Font Info:    Font shape `JY2/hmc/bx/n' in size <14.4> not available
+(Font)              Font shape `JY2/hgt/m/n' tried instead on input line 78.
+LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
+(Font)              scaled to size 13.85594pt on input line 78.
+LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
+(Font)              scaled to size 14.4pt on input line 78.
+
+LaTeX Font Warning: Font shape `JY2/hmc/b/n' undefined
+(Font)              using `JY2/hmc/bx/n' instead on input line 90.
 
 
 LaTeX Font Warning: Font shape `JY2/hmc/b/n' undefined
-(Font)              using `JY2/hmc/bx/n' instead on input line 82.
+(Font)              using `JY2/hmc/bx/n' instead on input line 92.
 
 
 LaTeX Font Warning: Font shape `JY2/hmc/b/n' undefined
-(Font)              using `JY2/hmc/bx/n' instead on input line 84.
+(Font)              using `JY2/hmc/bx/n' instead on input line 94.
 
 
 LaTeX Font Warning: Font shape `JY2/hmc/b/n' undefined
-(Font)              using `JY2/hmc/bx/n' instead on input line 86.
+(Font)              using `JY2/hmc/bx/n' instead on input line 96.
 
 
 LaTeX Font Warning: Font shape `JY2/hmc/b/n' undefined
-(Font)              using `JY2/hmc/bx/n' instead on input line 88.
+(Font)              using `JY2/hmc/bx/n' instead on input line 98.
 
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/bx/n' in size <17.28> not ava
 ilable
 (Font)              Font shape `OT1/GilliusADF-LF/b/n' tried instead on input l
-ine 93.
+ine 103.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
-(Font)              scaled to size 17.28pt on input line 93.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <12> on input line 95.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line 95.
-LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 95.
+(Font)              scaled to size 17.28pt on input line 103.
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 9.6222pt on input line 97.
+(Font)              scaled to size 9.6222pt on input line 107.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 9.6222pt on input line 97.
+(Font)              scaled to size 9.6222pt on input line 107.
 LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 11.54663pt on input line 97.
+(Font)              scaled to size 11.54663pt on input line 107.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 11.54663pt on input line 97.
+(Font)              scaled to size 11.54663pt on input line 107.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 97.
+(Font)              No change on input line 107.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 98.
+(Font)              No change on input line 108.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 99.
-
-Underfull \hbox (badness 10000) in paragraph at lines 95--102
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 105--114
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 117--127
-
- []
-
+(Font)              No change on input line 109.
 [1
 
 ]
-Underfull \hbox (badness 1259) in paragraph at lines 133--133
+Underfull \hbox (badness 1259) in paragraph at lines 142--142
 []\OT1/cmr/m/n/12 International Con-fer-ence "The-o-ret-i-cal De-vel-op-ments i
 n Grav-i-ta-tional Wave
  []
 
-
-Underfull \hbox (badness 10000) in paragraph at lines 130--143
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 146--155
-
- []
-
-[2]
-Underfull \hbox (badness 10000) in paragraph at lines 157--163
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 166--176
-
- []
-
-[3]
+[2] [3]
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 181.
+(Font)              No change on input line 190.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 182.
+(Font)              No change on input line 191.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 183.
+(Font)              No change on input line 192.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 184.
+(Font)              No change on input line 193.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 185.
-
-Underfull \hbox (badness 10000) in paragraph at lines 179--188
-
- []
-
+(Font)              No change on input line 194.
 LaTeX Font Info:    Font shape `JT2/hmc/bx/n' in size <12> not available
-(Font)              Font shape `JT2/hgt/m/n' tried instead on input line 193.
+(Font)              Font shape `JT2/hgt/m/n' tried instead on input line 202.
 LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 11.54663pt on input line 193.
+(Font)              scaled to size 11.54663pt on input line 202.
 LaTeX Font Info:    Font shape `JY2/hmc/bx/n' in size <12> not available
-(Font)              Font shape `JY2/hgt/m/n' tried instead on input line 193.
+(Font)              Font shape `JY2/hgt/m/n' tried instead on input line 202.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 11.54663pt on input line 193.
-[4]
+(Font)              scaled to size 11.54663pt on input line 202.
+ [4]
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/bx/n' in size <14.4> not avai
 lable
 (Font)              Font shape `OT1/GilliusADF-LF/b/n' tried instead on input l
-ine 212.
+ine 222.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
-(Font)              scaled to size 14.4pt on input line 212.
+(Font)              scaled to size 14.4pt on input line 222.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/bx/n' in size <12> not availa
 ble
 (Font)              Font shape `OT1/GilliusADF-LF/b/n' tried instead on input l
-ine 213.
+ine 223.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
-(Font)              scaled to size 12.0pt on input line 213.
+(Font)              scaled to size 12.0pt on input line 223.
 LaTeX Font Info:    Kanji font shape `JY2/hmc/m/it' undefined
-(Font)              No change on input line 221.
- [5] [6] [7] [8] [9]
-Underfull \hbox (badness 1377) in paragraph at lines 289--290
+(Font)              No change on input line 231.
+ [5] [6] [7] [8]
+Underfull \hbox (badness 1377) in paragraph at lines 299--300
 []\OT1/cmr/m/n/12 LIGO Sci-en-tific, VIRGO, Virgo,, KA-GRA Col-lab-o-ra-tion (i
 n-clud-ing |   []   |   []),
  []
 
+[9]
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 305.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 305.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 305.
 
-Underfull \hbox (badness 1112) in paragraph at lines 298--299
+Underfull \hbox (badness 1112) in paragraph at lines 308--309
 \OT1/cmr/m/n/12 Glitches in KA-GRA O3GK with Hi-er-ar-chi-cal Veto\JY2/GilliusA
 DF-LF/m/n/12 ” \OT1/cmr/m/n/12 , PTEP, 2025, 083F01 (2025);
  []
 
 [10] [11]
-Underfull \hbox (badness 2401) in paragraph at lines 317--318
+Underfull \hbox (badness 2401) in paragraph at lines 327--328
 \JY2/GilliusADF-LF/m/n/12 “\OT1/cmr/m/n/12 Search for Grav-i-ta-tional Waves 
 As-so-ci-ated with Fast Ra-dio Bursts De-tected by
  []
 
-[12] [13] [14] [15]
-Underfull \hbox (badness 3439) in paragraph at lines 365--366
+[12] [13] [14]
+Underfull \hbox (badness 3439) in paragraph at lines 375--376
 \OT1/cmr/m/n/12 5.0: Meth-ods for Iden-ti-fy-ing and Char-ac-ter-iz-ing Gravita
 tional-wave Tran-sients\JY2/GilliusADF-LF/m/n/12 ” \OT1/cmr/m/n/12 ,
  []
 
-[16] [17] [18] [19] [20] [21] (./cv.aux)
+[15] [16] [17] [18] [19] [20] [21] (./cv.aux)
  ***********
 pLaTeX2e <2023-02-14u04>+1, based on
 LaTeX2e <2023-11-01> patch level 1
@@ -727,12 +710,12 @@ Package rerunfilecheck Info: File `cv.out' has not changed.
 (rerunfilecheck)             Checksum: 05B9FF7757FE6A446D8F294B02146D28;54.
  ) 
 Here is how much of TeX's memory you used:
- 12500 strings out of 474762
- 193313 string characters out of 5758587
- 1934338 words of memory out of 5000000
- 34731 multiletter control sequences out of 15000+600000
+ 12628 strings out of 474762
+ 195340 string characters out of 5758587
+ 1935338 words of memory out of 5000000
+ 34852 multiletter control sequences out of 15000+600000
  605867 words of font info for 96 fonts, out of 8000000 for 9000
  929 hyphenation exceptions out of 8191
- 72i,9n,79p,902b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 72i,6n,79p,902b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on cv.dvi (21 pages, 109308 bytes).
+Output written on cv.dvi (21 pages, 108984 bytes).
