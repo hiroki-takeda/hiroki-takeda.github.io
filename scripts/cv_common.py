@@ -86,7 +86,10 @@ def render_application(application, public_template, sections):
   }]\ignorespaces
 }
 """.strip()
-    for name in ("EDUCATION", "EMPLOYMENT", "AWARDS", "GRANTS", "TEACHING", "COMMITTEES", "MEMBERSHIPS"):
+    for name in (
+        "EDUCATION", "EMPLOYMENT", "TEACHING", "COMMITTEES", "MEMBERSHIPS",
+        "FELLOWSHIPS", "AWARDS", "GRANTS",
+    ):
         begin = f"%BEGIN_{name}%"
         end = f"%END_{name}%"
         sections[name] = public_template.split(begin, 1)[1].split(end, 1)[0].strip()

@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  14 DEC 2026 16:26
+This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  14 DEC 2026 16:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -515,42 +515,42 @@ LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
 
 ] [2] [3]
 LaTeX Font Info:    Font shape `JT2/hmc/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 213.
+(Font)              scaled to size 11.09619pt on input line 215.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 213.
+(Font)              scaled to size 11.09619pt on input line 215.
 LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 213.
+(Font)              scaled to size 11.09619pt on input line 215.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 11.09619pt on input line 213.
+(Font)              scaled to size 11.09619pt on input line 215.
  [4] [5] [6] [7] [8] [9]
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <7> on input line 296.
+(Font)              <7> on input line 298.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <5> on input line 296.
+(Font)              <5> on input line 298.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 6.47278pt on input line 296.
+(Font)              scaled to size 6.47278pt on input line 298.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
-(Font)              scaled to size 4.62341pt on input line 296.
+(Font)              scaled to size 4.62341pt on input line 298.
 
-Underfull \hbox (badness 1454) in paragraph at lines 299--300
+Underfull \hbox (badness 1454) in paragraph at lines 301--302
 \OT1/cmr/m/n/10 Glitches in KA-GRA O3GK with Hi-er-ar-chi-cal Veto\JY2/hmc/m/n/
 10 ” \OT1/cmr/m/n/10 , PTEP, 2025, 083F01 (2025);
  []
 
 [10]
-Underfull \hbox (badness 2941) in paragraph at lines 318--319
+Underfull \hbox (badness 2941) in paragraph at lines 320--321
 \JY2/hmc/m/n/10 “\OT1/cmr/m/n/10 Search for Grav-i-ta-tional Waves As-so-ci-a
 ted with Fast Ra-dio Bursts De-tected by
  []
 
 [11]
-Underfull \hbox (badness 1297) in paragraph at lines 330--331
+Underfull \hbox (badness 1297) in paragraph at lines 332--333
 []\OT1/cmr/m/n/10 LIGO Sci-en-tific, Virgo, KA-GRA Col-lab-o-ra-tion (in-clud-i
 ng |   []   |   []),  \JY2/hmc/m/n/10 “\OT1/cmr/m/n/10 All-sky,
  []
 
 [12] [13] [14]
-Underfull \hbox (badness 4366) in paragraph at lines 366--367
+Underfull \hbox (badness 4366) in paragraph at lines 368--369
 \OT1/cmr/m/n/10 5.0: Meth-ods for Iden-ti-fy-ing and Char-ac-ter-iz-ing Gravita
 tional-wave Tran-sients\JY2/hmc/m/n/10 ” \OT1/cmr/m/n/10 ,
  []
