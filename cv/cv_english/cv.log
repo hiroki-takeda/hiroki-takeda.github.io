@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  14 DEC 2026 16:31
+This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  15 DEC 2026 01:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -633,8 +633,6 @@ n Grav-i-ta-tional Wave
 
 [2] [3]
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
-(Font)              No change on input line 192.
-LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
 (Font)              No change on input line 193.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
 (Font)              No change on input line 194.
@@ -642,56 +640,58 @@ LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
 (Font)              No change on input line 195.
 LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
 (Font)              No change on input line 196.
+LaTeX Font Info:    Kanji font shape `JY2/hgt/m/it' undefined
+(Font)              No change on input line 197.
 LaTeX Font Info:    Font shape `JT2/hmc/bx/n' in size <12> not available
-(Font)              Font shape `JT2/hgt/m/n' tried instead on input line 204.
+(Font)              Font shape `JT2/hgt/m/n' tried instead on input line 205.
 LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
-(Font)              scaled to size 11.54663pt on input line 204.
+(Font)              scaled to size 11.54663pt on input line 205.
 LaTeX Font Info:    Font shape `JY2/hmc/bx/n' in size <12> not available
-(Font)              Font shape `JY2/hgt/m/n' tried instead on input line 204.
+(Font)              Font shape `JY2/hgt/m/n' tried instead on input line 205.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
-(Font)              scaled to size 11.54663pt on input line 204.
+(Font)              scaled to size 11.54663pt on input line 205.
  [4]
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/bx/n' in size <14.4> not avai
 lable
 (Font)              Font shape `OT1/GilliusADF-LF/b/n' tried instead on input l
-ine 224.
+ine 225.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
-(Font)              scaled to size 14.4pt on input line 224.
+(Font)              scaled to size 14.4pt on input line 225.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/bx/n' in size <12> not availa
 ble
 (Font)              Font shape `OT1/GilliusADF-LF/b/n' tried instead on input l
-ine 225.
+ine 226.
 LaTeX Font Info:    Font shape `OT1/GilliusADF-LF/b/n' will be
-(Font)              scaled to size 12.0pt on input line 225.
+(Font)              scaled to size 12.0pt on input line 226.
 LaTeX Font Info:    Kanji font shape `JY2/hmc/m/it' undefined
-(Font)              No change on input line 233.
+(Font)              No change on input line 234.
  [5] [6] [7] [8]
-Underfull \hbox (badness 1377) in paragraph at lines 301--302
+Underfull \hbox (badness 1377) in paragraph at lines 302--303
 []\OT1/cmr/m/n/12 LIGO Sci-en-tific, VIRGO, Virgo,, KA-GRA Col-lab-o-ra-tion (i
 n-clud-ing |   []   |   []),
  []
 
 [9]
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <12> on input line 307.
+(Font)              <12> on input line 308.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <8> on input line 307.
+(Font)              <8> on input line 308.
 LaTeX Font Info:    External font `cmex10' loaded for size
-(Font)              <6> on input line 307.
+(Font)              <6> on input line 308.
 
-Underfull \hbox (badness 1112) in paragraph at lines 310--311
+Underfull \hbox (badness 1112) in paragraph at lines 311--312
 \OT1/cmr/m/n/12 Glitches in KA-GRA O3GK with Hi-er-ar-chi-cal Veto\JY2/GilliusA
 DF-LF/m/n/12 ” \OT1/cmr/m/n/12 , PTEP, 2025, 083F01 (2025);
  []
 
 [10] [11]
-Underfull \hbox (badness 2401) in paragraph at lines 329--330
+Underfull \hbox (badness 2401) in paragraph at lines 330--331
 \JY2/GilliusADF-LF/m/n/12 “\OT1/cmr/m/n/12 Search for Grav-i-ta-tional Waves 
 As-so-ci-ated with Fast Ra-dio Bursts De-tected by
  []
 
 [12] [13] [14]
-Underfull \hbox (badness 3439) in paragraph at lines 377--378
+Underfull \hbox (badness 3439) in paragraph at lines 378--379
 \OT1/cmr/m/n/12 5.0: Meth-ods for Iden-ti-fy-ing and Char-ac-ter-iz-ing Gravita
 tional-wave Tran-sients\JY2/GilliusADF-LF/m/n/12 ” \OT1/cmr/m/n/12 ,
  []
@@ -718,4 +718,4 @@ Here is how much of TeX's memory you used:
  929 hyphenation exceptions out of 8191
  72i,6n,79p,902b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on cv.dvi (21 pages, 109452 bytes).
+Output written on cv.dvi (21 pages, 109532 bytes).
