@@ -202,6 +202,9 @@ for role, statuses in paper_groups.items():
     title = author_titles[role]
     if not any(statuses.values()):
         continue
+    marked_count = sum(entry["ID"] in marked_keys for entries in statuses.values() for entry in entries)
+    if marked_count:
+        title += f"（主要論文 {marked_count} 編に丸印）"
     latex_publications += f"\\subsection*{{{title}}}\n"
     for status, entries in statuses.items():
         latex_publications += generate_section(

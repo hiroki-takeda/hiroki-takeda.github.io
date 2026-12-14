@@ -1,4 +1,4 @@
-This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  14 DEC 2026 16:13
+This is e-upTeX, Version 3.141592653-p4.1.1-u1.30-230214-2.6 (utf8.uptex) (TeX Live 2024) (preloaded format=uplatex 2024.4.17)  14 DEC 2026 16:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -522,7 +522,7 @@ LaTeX Font Info:    Font shape `JT2/hgt/m/n' will be
 (Font)              scaled to size 11.09619pt on input line 213.
 LaTeX Font Info:    Font shape `JY2/hgt/m/n' will be
 (Font)              scaled to size 11.09619pt on input line 213.
- [4] [5] [6] [7] [8]
+ [4] [5] [6] [7] [8] [9]
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <7> on input line 296.
 LaTeX Font Info:    External font `cmex10' loaded for size
@@ -531,7 +531,7 @@ LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
 (Font)              scaled to size 6.47278pt on input line 296.
 LaTeX Font Info:    Font shape `JY2/hmc/m/n' will be
 (Font)              scaled to size 4.62341pt on input line 296.
- [9]
+
 Underfull \hbox (badness 1454) in paragraph at lines 299--300
 \OT1/cmr/m/n/10 Glitches in KA-GRA O3GK with Hi-er-ar-chi-cal Veto\JY2/hmc/m/n/
 10 ” \OT1/cmr/m/n/10 , PTEP, 2025, 083F01 (2025);
@@ -573,4 +573,4 @@ Here is how much of TeX's memory you used:
  934 hyphenation exceptions out of 8191
  72i,6n,79p,902b,1025s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on cv.dvi (20 pages, 107504 bytes).
+Output written on cv.dvi (20 pages, 108000 bytes).
